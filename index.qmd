@@ -30,10 +30,9 @@ Penulis
 
 ![Foto](images/author/basket.jpeg){.author-portrait width=1.5in fig-align="right" fig-pos="H"}
 
-**[Abyan Fathin Pradafi](https://www.linkedin.com/in/abyan-fathin-pradafi-890645328)** merupakan mahasiswa Program Studi S1 Sains Data di Institut Teknologi Sains Bandung (ITSB). Ia menempuh pendidikan menengah kejuruan di SMK Yuppentek 2 dengan jurusan Rekayasa Perangkat Lunak (RPL) sebelum melanjutkan studi di bidang sains data. Sebelum perkuliahan, ia juga sempat bekerja sebagai IT Intern (IT Support & Infrastructure) di MAXX Coffee serta memiliki pengalaman sebagai Software Engineer Intern saat menjalani Praktik Kerja Lapangan (PKL) di CNPLUS Computer Center.
+**[Abyan Fathin Pradafi](https://www.linkedin.com/in/abyan-fathin-pradafi-890645328)** merupakan mahasiswa S1 Sains Data di Institut Teknologi Sains Bandung (ITSB) dengan latar belakang jurusan Rekayasa Perangkat Lunak (RPL) dari SMK Yuppentek 2. Sebelum masuk kuliah, ia sempat mengikuti program magang di PT Maxx Coffee Prima dan menjalani PKL di CNPLUS Computer Center.
 
-Saat ini, ia memiliki minat yang besar dan sedang mendalami bidang Data Science, analisis data, pengembangan aplikasi web dan mobile, serta integrasi Internet of Things (IoT). Dalam proses belajarnya, ia mulai mengeksplorasi bahasa pemrograman dan analisis statistik seperti Python, R (RStudio), dan SQL, serta mempelajari tools visualisasi data seperti Tableau dan Power BI. Ia juga terbiasa berlatih mengembangkan aplikasi menggunakan Laravel, Flutter, JavaScript, dan mengelola basis data MySQL maupun PostgreSQL. Beberapa proyek latihan dan dokumentasi perkuliahannya dapat dilihat melalui akun.
-
+Sebagai mahasiswa yang masih terus belajar, ia memiliki ketertarikan pada dunia pengolahan data dan pembuatan aplikasi. Beberapa hal yang sedang ia pelajari dan coba terapkan antara lain Python, R (RStudio), SQL, Tableau, serta Power BI, di samping tetap mengasah pemahaman dasar pengembangan web dan mobile menggunakan Laravel, Flutter, JavaScript, MySQL, dan PostgreSQL.
 
 ## Ucapan Terima Kasih
 
