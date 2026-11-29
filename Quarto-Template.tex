@@ -263,7 +263,7 @@
 
 \title{Quarto Template}
 \author{Abyan Fathin Pradafi}
-\date{2026-11-28}
+\date{2026-11-29}
 \begin{document}
 \frontmatter
 \maketitle
@@ -349,24 +349,18 @@ Penulis
 \end{figure}%
 
 \textbf{\href{https://www.linkedin.com/in/abyan-fathin-pradafi-890645328}{Abyan
-Fathin Pradafi}} merupakan mahasiswa Program Studi S1 Sains Data di
-Institut Teknologi Sains Bandung (ITSB). Ia menempuh pendidikan menengah
-kejuruan di SMK Yuppentek 2 dengan jurusan Rekayasa Perangkat Lunak
-(RPL) sebelum melanjutkan studi di bidang sains data. Sebelum
-perkuliahan, ia juga sempat bekerja sebagai IT Intern (IT Support \&
-Infrastructure) di MAXX Coffee serta memiliki pengalaman sebagai
-Software Engineer Intern saat menjalani Praktik Kerja Lapangan (PKL) di
+Fathin Pradafi}} merupakan mahasiswa S1 Sains Data di Institut Teknologi
+Sains Bandung (ITSB) dengan latar belakang jurusan Rekayasa Perangkat
+Lunak (RPL) dari SMK Yuppentek 2. Sebelum masuk kuliah, ia sempat
+mengikuti program magang di PT Maxx Coffee Prima dan menjalani PKL di
 CNPLUS Computer Center.
 
-Saat ini, ia memiliki minat yang besar dan sedang mendalami bidang Data
-Science, analisis data, pengembangan aplikasi web dan mobile, serta
-integrasi Internet of Things (IoT). Dalam proses belajarnya, ia mulai
-mengeksplorasi bahasa pemrograman dan analisis statistik seperti Python,
-R (RStudio), dan SQL, serta mempelajari tools visualisasi data seperti
-Tableau dan Power BI. Ia juga terbiasa berlatih mengembangkan aplikasi
-menggunakan Laravel, Flutter, JavaScript, dan mengelola basis data MySQL
-maupun PostgreSQL. Beberapa proyek latihan dan dokumentasi
-perkuliahannya dapat dilihat melalui akun.
+Sebagai mahasiswa yang masih terus belajar, ia memiliki ketertarikan
+pada dunia pengolahan data dan pembuatan aplikasi. Beberapa hal yang
+sedang ia pelajari dan coba terapkan antara lain Python, R (RStudio),
+SQL, Tableau, serta Power BI, di samping tetap mengasah pemahaman dasar
+pengembangan web dan mobile menggunakan Laravel, Flutter, JavaScript,
+MySQL, dan PostgreSQL.
 
 \section*{Ucapan Terima Kasih}\label{ucapan-terima-kasih}
 \addcontentsline{toc}{section}{Ucapan Terima Kasih}
@@ -9057,6 +9051,12 @@ merujuk pada:
 
 \chapter{Sampling Distribution}\label{sampling-distribution}
 
+Bab ini menjadi jembatan utama menuju \textbf{statistika inferensial}.
+Jika sebelumnya kita hanya meringkas data yang ada di tangan, mulai di
+sini kita belajar bagaimana satu sampel acak dipakai untuk menaksir
+parameter populasi yang tidak diketahui sekaligus mengukur seberapa
+besar ketidakpastian taksiran tersebut.
+
 \section{Tiga Distribusi yang Harus
 Dibedakan}\label{tiga-distribusi-yang-harus-dibedakan}
 
@@ -9249,6 +9249,9 @@ Kurva merah adalah distribusi normal dengan mean \(\mu\) dan SD
 \item
   Bentuknya semakin mendekati normal meskipun populasinya menjulur
   kanan.
+\item
+  Penaksir \(\bar{x}\) semakin konsisten mengumpul di sekitar parameter
+  populasi \(\mu\) karena varians sampling \(\sigma^2 / n\) mengecil.
 \end{enumerate}
 
 \section{Central Limit Theorem (CLT)}\label{central-limit-theorem-clt}
@@ -9263,6 +9266,16 @@ sampling \(\bar{x}\) mendekati normal:
 CLT adalah alasan mengapa distribusi normal muncul di mana-mana dalam
 statistika inferensial --- bukan karena data selalu normal, tetapi
 karena \textbf{rata-rata dari data cenderung normal}.
+
+\begin{quote}
+\textbf{Syarat berlakunya CLT:} (1) pengamatan diambil secara
+\textbf{acak dan independen} (jika pengambilan sampel tanpa
+pengembalian, ukuran sampel sebaiknya kurang dari \(10\%\) populasi),
+(2) ukuran sampel \(n\) cukup besar sesuai tingkat kemencengan populasi,
+dan (3) populasi memiliki rata-rata dan varians yang berhingga. Jika
+metode pengambilan sampel bias, CLT tidak dapat memperbaiki hasil yang
+melenceng.
+\end{quote}
 
 \subsection{Demonstrasi pada Tiga Bentuk
 Populasi}\label{demonstrasi-pada-tiga-bentuk-populasi}
@@ -9440,6 +9453,18 @@ Dengan \(n = 20\) (\(np = 1{,}6\)), distribusi \(\hat{p}\) sangat
 menceng dan ``berbatang'' --- pendekatan normal buruk. Dengan
 \(n = 300\) (\(np = 24\)), pendekatan normal sangat baik.
 
+\subsection{\texorpdfstring{Mengapa Syarat \(np \ge 10\) dan
+\(n(1 - p) \ge 10\)
+Penting?}{Mengapa Syarat np \textbackslash ge 10 dan n(1 - p) \textbackslash ge 10 Penting?}}\label{mengapa-syarat-np-ge-10-dan-n1---p-ge-10-penting}
+
+Proporsi selalu terbatas antara \(0\) dan \(1\). Jika \(p\) sangat dekat
+dengan \(0\) (kejadian langka) atau sangat dekat dengan \(1\),
+distribusi binomialnya ``mentok'' di salah satu batas sehingga menjadi
+menceng dan diskrit. Syarat \(np \ge 10\) dan \(n(1 - p) \ge 10\)
+memastikan masih ada cukup banyak kejadian sukses maupun gagal di kedua
+sisi, sehingga bentuk distribusinya cukup simetris untuk dihampiri kurva
+normal.
+
 \section{Standard Error}\label{standard-error}
 
 \subsection{Standard Error vs Simpangan
@@ -9535,6 +9560,29 @@ dari 100 ke 400 memberi keuntungan yang sama dengan dari 400 ke 1.600.
 
 \pandocbounded{\includegraphics[keepaspectratio]{chapters/P09_files/figure-pdf/unnamed-chunk-15-1.pdf}}
 
+\subsection{Mengapa Standard Error Penting dalam Pelaporan
+Data?}\label{mengapa-standard-error-penting-dalam-pelaporan-data}
+
+Dalam laporan riset maupun grafik batang/titik dengan \emph{error bar},
+penulis sering menampilkan \(\bar{x} \pm SE\) atau selang kepercayaan
+95\%. Keduanya membantu pembaca menilai seberapa stabil taksiran
+rata-rata jika survei diulang, sekaligus mencegah pembaca terkecoh oleh
+perbedaan kecil yang sebenarnya masih berada dalam rentang galat
+sampling.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Jangan tertukar saat membaca grafik:} \emph{Error bar}
+  berbasis \(SD\) menunjukkan sebaran data individu, sedangkan
+  \emph{error bar} berbasis \(SE\) atau CI menunjukkan ketepatan
+  rata-rata.
+\item
+  \textbf{Selalu sebutkan definisi \emph{error bar}:} Cantumkan pada
+  keterangan gambar apakah garis galat menyatakan \(SD\), \(SE\), atau
+  CI 95\% agar tidak menimbulkan salah tafsir.
+\end{itemize}
+
 \section{Estimasi}\label{estimasi}
 
 \subsection{Point Estimate}\label{point-estimate}
@@ -9566,6 +9614,24 @@ Selang kepercayaan memberikan rentang nilai yang masuk akal bagi
 parameter:
 
 \[\text{Point estimate} \pm \underbrace{\text{nilai kritis} \times SE}_{\text{margin of error}}\]
+
+Sebagai panduan cepat memilih distribusi nilai kritis:
+
+\begin{itemize}
+\tightlist
+\item
+  Gunakan \textbf{\(z\)} untuk mean apabila \(\sigma\) populasi
+  diketahui dan populasi normal (atau \(n\) cukup besar).
+\item
+  Gunakan \textbf{\(t\)} (\(df = n - 1\)) untuk mean apabila \(\sigma\)
+  tidak diketahui dan ditaksir dengan \(s\) (kondisi paling umum dalam
+  praktik).
+\item
+  Gunakan \textbf{\(z\)} untuk proporsi apabila syarat
+  \(n\hat{p} \ge 10\) dan \(n(1 - \hat{p}) \ge 10\) terpenuhi; jika
+  sampel kecil atau proporsi sangat ekstrem, metode seperti selang
+  \emph{Wilson} lebih disarankan.
+\end{itemize}
 
 \subsubsection{\texorpdfstring{CI untuk Mean, \(\sigma\) Diketahui
 (\(z\))}{CI untuk Mean, \textbackslash sigma Diketahui (z)}}\label{ci-untuk-mean-sigma-diketahui-z}
@@ -9851,6 +9917,18 @@ n = 80 & 1.116 & 1.335 & 1.771 \\
 n = 320 & 0.553 & 0.660 & 0.869 \\
 \end{longtable}
 
+\subsection{Trade-off Antara Presisi dan Tingkat
+Kepercayaan}\label{trade-off-antara-presisi-dan-tingkat-kepercayaan}
+
+Untuk ukuran sampel yang tetap, menaikkan tingkat kepercayaan (misalnya
+dari \(95\%\) ke \(99\%\)) selalu memperlebar selang --- artinya
+kepastian meningkat, tetapi taksirannya menjadi kurang tajam.
+Sebaliknya, mempersempit selang dengan menurunkan tingkat kepercayaan
+membuat risiko selang meleset dari parameter ikut naik. Jika ingin
+\textbf{selang yang sempit sekaligus kepercayaan tinggi}, satu-satunya
+cara adalah memperbesar ukuran sampel \(n\) atau menekan variabilitas
+pengukuran.
+
 \section{Menentukan Ukuran Sampel}\label{menentukan-ukuran-sampel}
 
 Sebelum survei, peneliti biasanya menetapkan \emph{margin of error}
@@ -9932,6 +10010,23 @@ mengendalikan galat acak. Jika metode sampling bias (Pertemuan 3),
 sampel sebesar apa pun tetap menghasilkan selang yang presisi di tempat
 yang salah.
 \end{quote}
+
+\subsection{Menyesuaikan Ukuran Sampel untuk
+Non-Respons}\label{menyesuaikan-ukuran-sampel-untuk-non-respons}
+
+Rumus ukuran sampel menghasilkan jumlah \textbf{data valid yang
+terkumpul}, bukan jumlah undangan survei yang disebar. Dalam survei
+lapangan atau kuesioner daring, sebagian responden biasanya tidak
+menjawab atau datanya tidak lengkap. Jika tingkat respons
+(\emph{response rate}) diperkirakan sebesar \(r\) (misalnya \(80\%\)
+atau \(0{,}80\)), jumlah target yang perlu dihubungi adalah:
+
+\[n_{\text{undang}} = \left\lceil \frac{n}{r} \right\rceil\]
+
+Sebagai contoh, jika perhitungan menuntut \(n = 1.068\) responden dan
+perkiraan tingkat respons adalah \(80\%\), peneliti sebaiknya mengundang
+\(\lceil 1.068 / 0{,}80 \rceil = 1.335\) calon responden agar jumlah
+akhir tetap mencukupi.
 
 \section{Studi Kasus Komprehensif: Survei Adopsi QRIS
 UMKM}\label{studi-kasus-komprehensif-survei-adopsi-qris-umkm}
@@ -10350,24 +10445,29 @@ Estimasi}\label{kesalahan-umum-dalam-sampling-distribution-dan-estimasi}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{Menyamakan distribusi sampel dengan distribusi sampling} ---
-  yang pertama berisi data individu, yang kedua berisi statistik dari
-  banyak sampel.
+  \textbf{Tertukar antara distribusi sampel dan distribusi sampling} ---
+  distribusi sampel berisi skor tiap individu, sedangkan distribusi
+  sampling berisi statistik (seperti \(\bar{x}\)) dari banyak sampel.
 \item
-  \textbf{Mengira CLT membuat data menjadi normal} --- CLT berbicara
-  tentang distribusi rata-rata (\(\bar{x}\)), bukan data individu.
+  \textbf{Mengira CLT menormalkan data mentah} --- CLT hanya menjamin
+  distribusi \emph{rata-rata} sampel mendekati normal, bukan mengubah
+  bentuk distribusi data individu.
 \item
-  \textbf{Menganggap \(n \ge 30\) selalu cukup} --- data yang sangat
-  menceng atau ber-outlier bisa membutuhkan \(n\) lebih besar.
+  \textbf{Menganggap batas \(n \ge 30\) berlaku mutlak} --- pada data
+  yang sangat menceng atau sarat \emph{outlier}, sampel berukuran \(30\)
+  sering kali masih belum cukup.
 \item
-  \textbf{Menyamakan SD dan SE} --- SD mengukur keragaman individu; SE
-  mengukur ketepatan taksiran.
+  \textbf{Mencampuradukkan SD dan SE} --- simpangan baku (\(s\))
+  menggambarkan keragaman antar-individu; \emph{standard error} (\(SE\))
+  mengukur ketepatan statistik dalam menaksir parameter.
 \item
-  \textbf{Memakai \(z\) padahal \(\sigma\) tidak diketahui dan \(n\)
-  kecil} --- gunakan distribusi \(t\).
+  \textbf{Tetap memakai \(z\) ketika \(\sigma\) tidak diketahui pada
+  \(n\) kecil} --- gunakan distribusi \(t\) agar ketidakpastian
+  penaksiran \(s\) ikut diperhitungkan.
 \item
-  \textbf{Menafsirkan CI sebagai peluang parameter berada di dalam
-  selang tertentu}, atau sebagai rentang nilai individu.
+  \textbf{Menafsirkan CI sebagai peluang bahwa \(\mu\) ada di dalam
+  selang}, atau mengira CI adalah rentang nilai bagi \(95\%\) individu
+  dalam populasi.
 \item
   \textbf{Membulatkan ukuran sampel ke bawah} --- selalu bulatkan ke
   atas (\texttt{ceiling()}).
@@ -10384,6 +10484,14 @@ Estimasi}\label{kesalahan-umum-dalam-sampling-distribution-dan-estimasi}
 \item
   \textbf{Melaporkan \emph{point estimate} tanpa selang atau \(n\)} ---
   pembaca tidak dapat menilai ketepatannya.
+\item
+  \textbf{Mengabaikan syarat independensi sampel} --- jika pengamatan
+  saling berkorelasi (misalnya pengukuran berulang pada individu yang
+  sama), rumus \(SE = s/\sqrt{n}\) akan meremehkan ketidakpastian.
+\item
+  \textbf{Langsung menyimpulkan ``tidak ada perbedaan'' hanya karena dua
+  CI sedikit tumpang tindih} --- penilaian perbedaan dua kelompok tetap
+  memerlukan uji atau selang selisih dua parameter.
 \end{enumerate}
 
 \section{Cheat Sheet: Fungsi R yang
@@ -10482,19 +10590,20 @@ data untuk meniru distribusi sampling \\
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  Distribusi sampling menggambarkan bagaimana sebuah statistik
-  bervariasi dari sampel ke sampel; ia adalah fondasi seluruh statistika
+  Distribusi sampling memetakan variasi sebuah statistik dari satu
+  sampel ke sampel lain dan menjadi landasan seluruh statistika
   inferensial.
 \item
-  \(\bar{x}\) dan \(\hat{p}\) adalah penaksir tak bias dengan \(SE\)
+  Statistik \(\bar{x}\) dan \(\hat{p}\) merupakan penaksir tak bias bagi
+  \(\mu\) dan \(p\), dengan ketepatan yang diukur oleh \(SE\)
   masing-masing \(\sigma / \sqrt{n}\) dan \(\sqrt{p(1 - p) / n}\).
 \item
-  CLT menjamin distribusi \(\bar{x}\) mendekati normal untuk \(n\) cukup
-  besar, apa pun bentuk populasinya; makin menceng populasi, makin besar
-  \(n\) yang dibutuhkan.
+  Berkat CLT, distribusi \(\bar{x}\) mendekati normal bila \(n\)
+  memadai, apa pun bentuk populasi asalnya --- makin menceng populasi,
+  makin besar \(n\) yang diperlukan.
 \item
-  \(SE\) bukan \(SD\): \(SE\) mengecil sebanding \(1/\sqrt{n}\) ---
-  presisi dua kali lipat membutuhkan sampel empat kali lipat.
+  \(SE\) berbeda dari \(SD\): memperkecil \(SE\) menjadi setengahnya
+  menuntut ukuran sampel empat kali lipat (\(SE \propto 1/\sqrt{n}\)).
 \item
   Selang kepercayaan
   \(= \text{point estimate} \pm \text{nilai kritis} \times SE\). Gunakan
@@ -10504,6 +10613,10 @@ data untuk meniru distribusi sampling \\
 \item
   Ukuran sampel dapat direncanakan dari \emph{margin of error} yang
   diinginkan tetapi tidak dapat menyembuhkan bias sampling.
+\item
+  Ketika distribusi data sangat menceng atau ukuran sampel terbatas,
+  \emph{bootstrap} dapat dipakai untuk memeriksa apakah pendekatan
+  normal/CLT sudah cukup layak digunakan.
 \end{enumerate}
 
 \begin{quote}
@@ -10513,9 +10626,32 @@ Pertanyaan itulah inti uji hipotesis di Pertemuan 10: \(H_0\), \(H_1\),
 tingkat signifikansi, \emph{p-value}, dan kesalahan Tipe I dan II.
 \end{quote}
 
+\section{Referensi Pendukung}\label{referensi-pendukung-5}
+
+\begin{itemize}
+\tightlist
+\item
+  Modul/slide perkuliahan \emph{``Introduction to Statistics
+  (SDT-1102)''} --- Pertemuan 9: Sampling Distribution dan Estimasi.
+\item
+  Buku teks pengantar statistika pada bab \emph{Sampling Distributions}
+  dan \emph{Confidence Intervals}.
+\item
+  Dokumentasi resmi R: \texttt{?pnorm}, \texttt{?qnorm}, \texttt{?qt},
+  \texttt{?t.test}, \texttt{?replicate}, \texttt{?sample} (dapat diakses
+  langsung di R/RStudio).
+\end{itemize}
+
 \bookmarksetup{startatroot}
 
 \chapter{Konsep dan Uji Hipotesis}\label{konsep-dan-uji-hipotesis}
+
+Dalam analisis data, perbedaan antara angka sampel dan klaim atau target
+sering kali muncul begitu saja akibat variasi acak saat pengambilan
+sampel. \textbf{Uji hipotesis} memberi kerangka objektif untuk
+membedakan mana selisih yang masih wajar terjadi karena kebetulan
+(\emph{random noise}) dan mana selisih yang cukup kuat menunjukkan
+adanya perubahan atau efek nyata (\emph{signal}).
 
 \section{Logika Uji Hipotesis}\label{logika-uji-hipotesis}
 
@@ -10697,6 +10833,13 @@ setelah melihat arah selisih pada data adalah kecurangan: \emph{p-value}
 menjadi separuhnya secara tidak sah. Jika ragu, gunakan uji dua arah.
 \end{quote}
 
+Sebagai patokan praktis, \textbf{uji dua arah} adalah pilihan
+\emph{default} yang paling aman dalam riset ilmiah karena tetap peka
+terhadap penyimpangan di kedua sisi (lebih besar maupun lebih kecil).
+Uji satu arah hanya layak dipakai apabila secara teori atau konteks
+keputusan, penyimpangan ke arah berlawanan memang tidak relevan atau
+tidak bermakna untuk ditindaklanjuti.
+
 \section{Komponen Uji Hipotesis}\label{komponen-uji-hipotesis}
 
 \subsection{\texorpdfstring{Tingkat Signifikansi
@@ -10707,6 +10850,22 @@ tanggung --- peluang menolak \(H_0\) padahal \(H_0\) benar. Nilai yang
 umum: \(0{,}05\); \(0{,}01\); atau \(0{,}10\). \(\alpha\) ditetapkan
 sebelum data dianalisis, berdasarkan seberapa mahal akibat kesalahan
 Tipe I.
+
+\begin{itemize}
+\tightlist
+\item
+  Gunakan \textbf{\(\alpha = 0{,}01\)} (lebih ketat) jika kesalahan Tipe
+  I berdampak besar atau mahal, misalnya menyetujui obat baru yang
+  sebenarnya tidak efektif atau menghentikan lini produksi secara
+  keliru.
+\item
+  Gunakan \textbf{\(\alpha = 0{,}05\)} sebagai standar umum di banyak
+  penelitian akademik dan bisnis.
+\item
+  Gunakan \textbf{\(\alpha = 0{,}10\)} (lebih longgar) pada studi
+  eksploratif awal atau skrining dini ketika kita lebih khawatir
+  melewatkan sinyal potensial (kesalahan Tipe II).
+\end{itemize}
 
 \subsection{Statistik Uji}\label{statistik-uji}
 
@@ -10879,6 +11038,28 @@ bersalah''. Bisa jadi efeknya memang ada tetapi sampel kita terlalu
 kecil untuk mendeteksinya.
 \end{quote}
 
+\subsection{Batas Keputusan dan Zona
+Abu-Abu}\label{batas-keputusan-dan-zona-abu-abu}
+
+Meski \(\alpha = 0{,}05\) dipakai sebagai batas keputusan biner
+(\emph{tolak} vs \emph{gagal menolak}), kekuatan bukti sebenarnya
+bersifat kontinu. Hasil dengan \(p = 0{,}048\) dan \(p = 0{,}052\)
+memiliki kekuatan bukti yang hampir identik terhadap \(H_0\), sehingga
+tidak bijak memperlakukan angka \(0{,}05\) seperti jurang pemisah yang
+mutlak.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Laporkan \emph{p-value} persisnya} (misalnya \(p = 0{,}048\)
+  atau \(p = 0{,}062\)), bukan hanya menulis ``\(p < 0{,}05\)'' atau
+  ``tidak signifikan''.
+\item
+  \textbf{Untuk hasil di zona abu-abu} (sekitar
+  \(0{,}03\text{–}0{,}08\)), pertimbangkan pengumpulan data lanjutan
+  atau replikasi sebelum mengambil keputusan yang berbiaya besar.
+\end{itemize}
+
 \section{Prosedur Lima Langkah}\label{prosedur-lima-langkah}
 
 {\def\LTcaptype{none} % do not increment counter
@@ -11020,6 +11201,27 @@ menghasilkan \(\bar{x} = 50{,}1\) jam.
 harus ditentukan dari pertanyaan penelitian sebelum melihat data.
 \end{quote}
 
+\subsection{Memeriksa Asumsi Sebelum Menghitung Statistik
+Uji}\label{memeriksa-asumsi-sebelum-menghitung-statistik-uji}
+
+Sebelum langsung memasukkan angka ke rumus uji \(z\), ada tiga syarat
+dasar yang perlu dipastikan:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Acak dan independen:} Sampel diambil secara acak dan
+  pengamatan tidak saling memengaruhi.
+\item
+  \textbf{Kejelasan \(\sigma\):} Uji \(z\) mengasumsikan simpangan baku
+  populasi \(\sigma\) benar-benar diketahui (misalnya dari standar mesin
+  atau data historis panjang); jika \(\sigma\) tidak diketahui, gunakan
+  uji \(t\).
+\item
+  \textbf{Kecukupan \(n\):} Jika populasi sangat menceng, pastikan \(n\)
+  cukup besar agar pendekatan normal melalui CLT tetap valid.
+\end{itemize}
+
 \section{Hubungan Uji Dua Arah dan Selang
 Kepercayaan}\label{hubungan-uji-dua-arah-dan-selang-kepercayaan}
 
@@ -11034,6 +11236,9 @@ Uji dua arah dengan taraf \(\alpha\) setara dengan memeriksa apakah
   \(\alpha = 0{,}05\) (dua arah).
 \item
   \(\mu_0\) di dalam CI 95\% \(\iff\) gagal menolak \(H_0\).
+\item
+  Makin jauh \(\mu_0\) dari batas selang kepercayaan, makin kecil
+  \emph{p-value}-nya (bukti melawan \(H_0\) makin kuat).
 \end{itemize}
 
 \begin{Shaded}
@@ -11123,6 +11328,17 @@ desain yang sebenarnya tidak lebih baik & Melewatkan desain yang
 sebenarnya lebih baik \\
 \end{longtable}
 }
+
+\subsection{\texorpdfstring{Mengapa Tidak Sekalian Membuat
+\(\alpha = 0{,}0001\)?}{Mengapa Tidak Sekalian Membuat \textbackslash alpha = 0\{,\}0001?}}\label{mengapa-tidak-sekalian-membuat-alpha-00001}
+
+Jika kesalahan Tipe I ingin ditekan hampir ke nol dengan memasang
+\(\alpha\) sangat kecil, ambang bukti untuk menolak \(H_0\) menjadi luar
+biasa ketat. Akibatnya, efek nyata yang sebenarnya ada justru sering
+gagal lolos dan memicu lonjakan kesalahan Tipe II (\(\beta\) naik,
+\emph{power} anjlok). Karena itu, pemilihan \(\alpha\) selalu mencari
+titik keseimbangan antara risiko salah menuduh dan risiko melewatkan
+temuan penting.
 
 \subsection{\texorpdfstring{Simulasi: Kesalahan Tipe I Terjadi Sekitar
 \(\alpha\) dari
@@ -11309,6 +11525,18 @@ penting secara praktis, meskipun signifikan secara statistik pada
 \(n = 100.000\). Karena itu, selalu laporkan besar efek (selisih dan
 selang kepercayaannya), bukan hanya \emph{p-value}.
 
+Salah satu ukuran besar efek terstandar yang sering dipakai untuk
+rata-rata satu sampel adalah \textbf{Cohen's \(d\)}:
+
+\[d = \frac{\bar{x} - \mu_0}{s}\]
+
+Berbeda dengan statistik uji \(z\) atau \(t\) yang ikut membesar saat
+\(n\) diperbesar, \(d\) mengukur seberapa besar selisih dalam satuan
+simpangan baku data (tidak bergantung pada \(n\)). Sebagai patokan kasar
+menurut Cohen, \(|d| \approx 0{,}2\) tergolong efek \textbf{kecil},
+\(0{,}5\) \textbf{sedang}, dan \(0{,}8\) \textbf{besar} --- meski
+penilaian akhir tetap bergantung pada konteks bidangnya.
+
 \subsection{Miskonsepsi tentang
 P-Value}\label{miskonsepsi-tentang-p-value}
 
@@ -11413,6 +11641,26 @@ atau tetapkan satu hipotesis utama sebelum melihat data.
 \begin{verbatim}
 [1] 0.766256 1.000000 1.000000
 \end{verbatim}
+
+\subsection{Pra-Registrasi dan Transparansi
+Analisis}\label{pra-registrasi-dan-transparansi-analisis}
+
+Untuk mencegah \emph{p-hacking} maupun \emph{HARKing}
+(\emph{Hypothesizing After the Results are Known} --- menyusun hipotesis
+setelah melihat pola data), praktik riset modern menganjurkan
+\textbf{pra-registrasi}: mencatat hipotesis utama, arah uji, ukuran
+sampel target, dan metode analisis sebelum data dikumpulkan atau dibuka.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Analisis konfirmatori:} Uji yang memang direncanakan sejak
+  awal untuk menjawab pertanyaan utama penelitian.
+\item
+  \textbf{Analisis eksploratori:} Temuan baru yang muncul saat
+  menelusuri data; tetap boleh dilaporkan, tetapi harus diberi label
+  eksploratori dan diuji ulang pada sampel baru.
+\end{itemize}
 
 \section{Studi Kasus Komprehensif: Kepatuhan Baku Mutu
 TSS}\label{studi-kasus-komprehensif-kepatuhan-baku-mutu-tss}
@@ -11859,22 +12107,26 @@ Hipotesis}\label{kesalahan-umum-dalam-uji-hipotesis}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  \textbf{Menulis hipotesis tentang statistik sampel
-  (\(H_0: \bar{x} = 250\))} --- hipotesis selalu tentang parameter.
+  \textbf{Menulis hipotesis memakai statistik sampel
+  (\(H_0: \bar{x} = 250\))} --- hipotesis selalu merujuk pada parameter
+  populasi (\(\mu, p\)), bukan nilai sampel.
 \item
-  \textbf{Menaruh kesamaan di \(H_1\)} --- tanda \(=\), \(\le\), \(\ge\)
-  selalu berada di \(H_0\).
+  \textbf{Menempatkan tanda kesamaan pada \(H_1\)} --- tanda \(=\),
+  \(\le\), atau \(\ge\) selalu menjadi bagian dari \(H_0\).
 \item
-  \textbf{Memilih arah uji setelah melihat data} --- \emph{p-value}
-  menjadi tidak sah.
+  \textbf{Menentukan arah uji setelah mengintip hasil sampel} --- trik
+  ini memotong \emph{p-value} secara tidak sah.
 \item
-  \textbf{``Menerima \(H_0\)''} --- yang benar adalah ``gagal menolak
-  \(H_0\)''; ketiadaan bukti bukan bukti ketiadaan.
+  \textbf{Menulis ``menerima \(H_0\)'' saat gagal menolak} --- tidak
+  cukup bukti untuk menolak \(H_0\) tidak berarti \(H_0\) terbukti
+  benar.
 \item
-  \textbf{Menafsirkan \emph{p-value} sebagai peluang \(H_0\) benar}.
+  \textbf{Mengira \emph{p-value} adalah probabilitas \(H_0\) benar} ---
+  \emph{p-value} dihitung dengan menganggap \(H_0\) benar sejak awal.
 \item
-  \textbf{Menyamakan signifikansi statistik dengan kepentingan praktis}
-  --- selalu laporkan besar efek dan CI.
+  \textbf{Menyamaartikan signifikansi statistik dengan dampak nyata} ---
+  sampel raksasa membuat selisih remeh pun signifikan, sehingga besar
+  efek dan CI wajib ikut dilaporkan.
 \item
   \textbf{Menetapkan \(\alpha\) setelah melihat \emph{p-value}} agar
   hasilnya ``signifikan''.
@@ -11890,6 +12142,15 @@ Hipotesis}\label{kesalahan-umum-dalam-uji-hipotesis}
 \item
   \textbf{Mengabaikan konsekuensi dunia nyata saat merumuskan \(H_0\)}
   --- rumusan menentukan siapa yang diuntungkan oleh keraguan.
+\item
+  \textbf{Mengubah uji dua arah menjadi satu arah karena \emph{p-value}
+  nyaris signifikan} --- hal ini menggandakan risiko kesalahan Tipe I
+  secara tidak sah.
+\item
+  \textbf{Menghitung \emph{post-hoc power} setelah hasil gagal
+  signifikan} --- \emph{power} semestinya dipakai saat merencanakan
+  ukuran sampel sebelum pengumpulan data, bukan untuk menafsirkan
+  \emph{p-value} yang sudah besar.
 \end{enumerate}
 
 \section{Cheat Sheet: Fungsi R yang
@@ -11988,20 +12249,19 @@ nyata \\
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
 \item
-  Logika uji hipotesis sama dengan pengadilan: asumsikan \(H_0\) benar,
-  lalu nilai seberapa mengejutkan data; tolak \(H_0\) hanya jika bukti
-  kuat.
+  Kerangka uji hipotesis mirip asas praduga tak bersalah: \(H_0\)
+  dipertahankan sampai data memberi bukti yang cukup kuat untuk
+  menolaknya.
 \item
-  Hipotesis dinyatakan tentang parameter; \(H_0\) selalu memuat
-  kesamaan; arah uji ditentukan dari pertanyaan penelitian sebelum
-  melihat data.
+  Hipotesis selalu berbicara tentang parameter populasi, \(H_0\) memuat
+  kesamaan, dan arah uji ditetapkan sebelum data dianalisis.
 \item
-  Statistik uji mengukur jarak estimasi dari \(H_0\) dalam satuan
-  \(SE\). Keputusan dapat diambil dengan nilai kritis atau
-  \emph{p-value} --- keduanya setara.
+  Statistik uji mengukur posisi estimasi terhadap \(H_0\) dalam satuan
+  \(SE\); pendekatan nilai kritis dan \emph{p-value} selalu menghasilkan
+  keputusan yang konsisten.
 \item
-  \emph{P-value} adalah peluang hasil seekstrem ini jika \(H_0\) benar
-  --- bukan peluang \(H_0\) benar.
+  \emph{P-value} mengukur seberapa jarang data seperti ini muncul bila
+  \(H_0\) benar, bukan peluang bahwa \(H_0\) benar.
 \item
   Kesalahan Tipe I (\(\alpha\)) dan Tipe II (\(\beta\)) saling
   tarik-menarik; hanya sampel lebih besar yang dapat mengurangi keduanya
@@ -12009,6 +12269,10 @@ nyata \\
 \item
   Signifikan secara statistik belum tentu penting secara praktis;
   laporkan besar efek dan selang kepercayaan, dan waspadai uji berganda.
+\item
+  Uji hipotesis dan selang kepercayaan saling melengkapi: uji hipotesis
+  menilai kekuatan bukti terhadap \(H_0\), sedangkan selang kepercayaan
+  menunjukkan rentang nilai parameter yang masuk akal.
 \end{enumerate}
 
 \begin{quote}
@@ -12019,7 +12283,7 @@ Pertemuan 11 membahas situasi yang jauh lebih sering dijumpai ---
 independen, dan berpasangan, beserta uji \(z\) dua sampel.
 \end{quote}
 
-\section{Referensi Pendukung}\label{referensi-pendukung-5}
+\section{Referensi Pendukung}\label{referensi-pendukung-6}
 
 \begin{itemize}
 \tightlist

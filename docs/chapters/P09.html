@@ -269,11 +269,15 @@ window.Quarto = {
   <li><a href="#seberapa-besar-cukup-besar" id="toc-seberapa-besar-cukup-besar" class="nav-link" data-scroll-target="#seberapa-besar-cukup-besar"><span class="header-section-number">6.3.2</span> Seberapa Besar “Cukup Besar”?</a></li>
   <li><a href="#menghitung-peluang-dengan-clt" id="toc-menghitung-peluang-dengan-clt" class="nav-link" data-scroll-target="#menghitung-peluang-dengan-clt"><span class="header-section-number">6.3.3</span> Menghitung Peluang dengan CLT</a></li>
   </ul></li>
-  <li><a href="#distribusi-sampling-proporsi-sampel" id="toc-distribusi-sampling-proporsi-sampel" class="nav-link" data-scroll-target="#distribusi-sampling-proporsi-sampel"><span class="header-section-number">6.4</span> Distribusi Sampling Proporsi Sampel</a></li>
+  <li><a href="#distribusi-sampling-proporsi-sampel" id="toc-distribusi-sampling-proporsi-sampel" class="nav-link" data-scroll-target="#distribusi-sampling-proporsi-sampel"><span class="header-section-number">6.4</span> Distribusi Sampling Proporsi Sampel</a>
+  <ul class="collapse">
+  <li><a href="#mengapa-syarat-np-ge-10-dan-n1---p-ge-10-penting" id="toc-mengapa-syarat-np-ge-10-dan-n1---p-ge-10-penting" class="nav-link" data-scroll-target="#mengapa-syarat-np-ge-10-dan-n1---p-ge-10-penting"><span class="header-section-number">6.4.1</span> Mengapa Syarat <span class="math inline">\(np \ge 10\)</span> dan <span class="math inline">\(n(1 - p) \ge 10\)</span> Penting?</a></li>
+  </ul></li>
   <li><a href="#standard-error" id="toc-standard-error" class="nav-link" data-scroll-target="#standard-error"><span class="header-section-number">6.5</span> Standard Error</a>
   <ul class="collapse">
   <li><a href="#standard-error-vs-simpangan-baku" id="toc-standard-error-vs-simpangan-baku" class="nav-link" data-scroll-target="#standard-error-vs-simpangan-baku"><span class="header-section-number">6.5.1</span> Standard Error vs Simpangan Baku</a></li>
   <li><a href="#hukum-akar-kuadrat" id="toc-hukum-akar-kuadrat" class="nav-link" data-scroll-target="#hukum-akar-kuadrat"><span class="header-section-number">6.5.2</span> Hukum Akar Kuadrat</a></li>
+  <li><a href="#mengapa-standard-error-penting-dalam-pelaporan-data" id="toc-mengapa-standard-error-penting-dalam-pelaporan-data" class="nav-link" data-scroll-target="#mengapa-standard-error-penting-dalam-pelaporan-data"><span class="header-section-number">6.5.3</span> Mengapa Standard Error Penting dalam Pelaporan Data?</a></li>
   </ul></li>
   <li><a href="#estimasi" id="toc-estimasi" class="nav-link" data-scroll-target="#estimasi"><span class="header-section-number">6.6</span> Estimasi</a>
   <ul class="collapse">
@@ -281,8 +285,12 @@ window.Quarto = {
   <li><a href="#confidence-interval-selang-kepercayaan" id="toc-confidence-interval-selang-kepercayaan" class="nav-link" data-scroll-target="#confidence-interval-selang-kepercayaan"><span class="header-section-number">6.6.2</span> Confidence Interval (Selang Kepercayaan)</a></li>
   <li><a href="#menafsirkan-selang-kepercayaan-dengan-benar" id="toc-menafsirkan-selang-kepercayaan-dengan-benar" class="nav-link" data-scroll-target="#menafsirkan-selang-kepercayaan-dengan-benar"><span class="header-section-number">6.6.3</span> Menafsirkan Selang Kepercayaan dengan Benar</a></li>
   <li><a href="#faktor-yang-memengaruhi-lebar-selang" id="toc-faktor-yang-memengaruhi-lebar-selang" class="nav-link" data-scroll-target="#faktor-yang-memengaruhi-lebar-selang"><span class="header-section-number">6.6.4</span> Faktor yang Memengaruhi Lebar Selang</a></li>
+  <li><a href="#trade-off-antara-presisi-dan-tingkat-kepercayaan" id="toc-trade-off-antara-presisi-dan-tingkat-kepercayaan" class="nav-link" data-scroll-target="#trade-off-antara-presisi-dan-tingkat-kepercayaan"><span class="header-section-number">6.6.5</span> Trade-off Antara Presisi dan Tingkat Kepercayaan</a></li>
   </ul></li>
-  <li><a href="#menentukan-ukuran-sampel" id="toc-menentukan-ukuran-sampel" class="nav-link" data-scroll-target="#menentukan-ukuran-sampel"><span class="header-section-number">6.7</span> Menentukan Ukuran Sampel</a></li>
+  <li><a href="#menentukan-ukuran-sampel" id="toc-menentukan-ukuran-sampel" class="nav-link" data-scroll-target="#menentukan-ukuran-sampel"><span class="header-section-number">6.7</span> Menentukan Ukuran Sampel</a>
+  <ul class="collapse">
+  <li><a href="#menyesuaikan-ukuran-sampel-untuk-non-respons" id="toc-menyesuaikan-ukuran-sampel-untuk-non-respons" class="nav-link" data-scroll-target="#menyesuaikan-ukuran-sampel-untuk-non-respons"><span class="header-section-number">6.7.1</span> Menyesuaikan Ukuran Sampel untuk Non-Respons</a></li>
+  </ul></li>
   <li><a href="#studi-kasus-komprehensif-survei-adopsi-qris-umkm" id="toc-studi-kasus-komprehensif-survei-adopsi-qris-umkm" class="nav-link" data-scroll-target="#studi-kasus-komprehensif-survei-adopsi-qris-umkm"><span class="header-section-number">6.8</span> Studi Kasus Komprehensif: Survei Adopsi QRIS UMKM</a>
   <ul class="collapse">
   <li><a href="#langkah-1-estimasi-proporsi" id="toc-langkah-1-estimasi-proporsi" class="nav-link" data-scroll-target="#langkah-1-estimasi-proporsi"><span class="header-section-number">6.8.1</span> Langkah 1: Estimasi Proporsi</a></li>
@@ -300,6 +308,7 @@ window.Quarto = {
   <li><a href="#cheat-sheet-fungsi-r-yang-digunakan" id="toc-cheat-sheet-fungsi-r-yang-digunakan" class="nav-link" data-scroll-target="#cheat-sheet-fungsi-r-yang-digunakan"><span class="header-section-number">6.11</span> Cheat Sheet: Fungsi R yang Digunakan</a></li>
   <li><a href="#glosarium-istilah" id="toc-glosarium-istilah" class="nav-link" data-scroll-target="#glosarium-istilah"><span class="header-section-number">6.12</span> Glosarium Istilah</a></li>
   <li><a href="#rangkuman-dan-kesimpulan" id="toc-rangkuman-dan-kesimpulan" class="nav-link" data-scroll-target="#rangkuman-dan-kesimpulan"><span class="header-section-number">6.13</span> Rangkuman dan Kesimpulan</a></li>
+  <li><a href="#referensi-pendukung" id="toc-referensi-pendukung" class="nav-link" data-scroll-target="#referensi-pendukung"><span class="header-section-number">6.14</span> Referensi Pendukung</a></li>
   </ul>
 </nav>
     </div>
@@ -325,6 +334,7 @@ window.Quarto = {
 </header>
 
 
+<p>Bab ini menjadi jembatan utama menuju <strong>statistika inferensial</strong>. Jika sebelumnya kita hanya meringkas data yang ada di tangan, mulai di sini kita belajar bagaimana satu sampel acak dipakai untuk menaksir parameter populasi yang tidak diketahui sekaligus mengukur seberapa besar ketidakpastian taksiran tersebut.</p>
 <section id="tiga-distribusi-yang-harus-dibedakan" class="level2" data-number="6.1">
 <h2 data-number="6.1" class="anchored" data-anchor-id="tiga-distribusi-yang-harus-dibedakan"><span class="header-section-number">6.1</span> Tiga Distribusi yang Harus Dibedakan</h2>
 <table class="caption-top table">
@@ -505,6 +515,7 @@ window.Quarto = {
 <ol type="1">
 <li>Distribusi semakin sempit.</li>
 <li>Bentuknya semakin mendekati normal meskipun populasinya menjulur kanan.</li>
+<li>Penaksir <span class="math inline">\(\bar{x}\)</span> semakin konsisten mengumpul di sekitar parameter populasi <span class="math inline">\(\mu\)</span> karena varians sampling <span class="math inline">\(\sigma^2 / n\)</span> mengecil.</li>
 </ol>
 <hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
 </section>
@@ -514,6 +525,9 @@ window.Quarto = {
 <p><strong>Central Limit Theorem:</strong> Jika sampel acak berukuran <span class="math inline">\(n\)</span> diambil dari populasi sembarang bentuk dengan mean <span class="math inline">\(\mu\)</span> dan simpangan baku <span class="math inline">\(\sigma\)</span> (terhingga), maka untuk <span class="math inline">\(n\)</span> yang cukup besar, distribusi sampling <span class="math inline">\(\bar{x}\)</span> mendekati normal:</p>
 <p><span class="math display">\[\bar{x} \approx N\left(\mu, \frac{\sigma^2}{n}\right)\]</span></p>
 <p>CLT adalah alasan mengapa distribusi normal muncul di mana-mana dalam statistika inferensial — bukan karena data selalu normal, tetapi karena <strong>rata-rata dari data cenderung normal</strong>.</p>
+<blockquote class="blockquote">
+<p><strong>Syarat berlakunya CLT:</strong> (1) pengamatan diambil secara <strong>acak dan independen</strong> (jika pengambilan sampel tanpa pengembalian, ukuran sampel sebaiknya kurang dari <span class="math inline">\(10\%\)</span> populasi), (2) ukuran sampel <span class="math inline">\(n\)</span> cukup besar sesuai tingkat kemencengan populasi, dan (3) populasi memiliki rata-rata dan varians yang berhingga. Jika metode pengambilan sampel bias, CLT tidak dapat memperbaiki hasil yang melenceng.</p>
+</blockquote>
 <section id="demonstrasi-pada-tiga-bentuk-populasi" class="level3" data-number="6.3.1">
 <h3 data-number="6.3.1" class="anchored" data-anchor-id="demonstrasi-pada-tiga-bentuk-populasi"><span class="header-section-number">6.3.1</span> Demonstrasi pada Tiga Bentuk Populasi</h3>
 <div class="cell">
@@ -674,7 +688,11 @@ window.Quarto = {
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb17"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb17-1"><a href="#cb17-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">1</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 <p>Dengan <span class="math inline">\(n = 20\)</span> (<span class="math inline">\(np = 1{,}6\)</span>), distribusi <span class="math inline">\(\hat{p}\)</span> sangat menceng dan “berbatang” — pendekatan normal buruk. Dengan <span class="math inline">\(n = 300\)</span> (<span class="math inline">\(np = 24\)</span>), pendekatan normal sangat baik.</p>
+<section id="mengapa-syarat-np-ge-10-dan-n1---p-ge-10-penting" class="level3" data-number="6.4.1">
+<h3 data-number="6.4.1" class="anchored" data-anchor-id="mengapa-syarat-np-ge-10-dan-n1---p-ge-10-penting"><span class="header-section-number">6.4.1</span> Mengapa Syarat <span class="math inline">\(np \ge 10\)</span> dan <span class="math inline">\(n(1 - p) \ge 10\)</span> Penting?</h3>
+<p>Proporsi selalu terbatas antara <span class="math inline">\(0\)</span> dan <span class="math inline">\(1\)</span>. Jika <span class="math inline">\(p\)</span> sangat dekat dengan <span class="math inline">\(0\)</span> (kejadian langka) atau sangat dekat dengan <span class="math inline">\(1\)</span>, distribusi binomialnya “mentok” di salah satu batas sehingga menjadi menceng dan diskrit. Syarat <span class="math inline">\(np \ge 10\)</span> dan <span class="math inline">\(n(1 - p) \ge 10\)</span> memastikan masih ada cukup banyak kejadian sukses maupun gagal di kedua sisi, sehingga bentuk distribusinya cukup simetris untuk dihampiri kurva normal.</p>
 <hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
+</section>
 </section>
 <section id="standard-error" class="level2" data-number="6.5">
 <h2 data-number="6.5" class="anchored" data-anchor-id="standard-error"><span class="header-section-number">6.5</span> Standard Error</h2>
@@ -786,6 +804,14 @@ window.Quarto = {
 </div>
 </div>
 </div>
+</section>
+<section id="mengapa-standard-error-penting-dalam-pelaporan-data" class="level3" data-number="6.5.3">
+<h3 data-number="6.5.3" class="anchored" data-anchor-id="mengapa-standard-error-penting-dalam-pelaporan-data"><span class="header-section-number">6.5.3</span> Mengapa Standard Error Penting dalam Pelaporan Data?</h3>
+<p>Dalam laporan riset maupun grafik batang/titik dengan <em>error bar</em>, penulis sering menampilkan <span class="math inline">\(\bar{x} \pm SE\)</span> atau selang kepercayaan 95%. Keduanya membantu pembaca menilai seberapa stabil taksiran rata-rata jika survei diulang, sekaligus mencegah pembaca terkecoh oleh perbedaan kecil yang sebenarnya masih berada dalam rentang galat sampling.</p>
+<ul>
+<li><strong>Jangan tertukar saat membaca grafik:</strong> <em>Error bar</em> berbasis <span class="math inline">\(SD\)</span> menunjukkan sebaran data individu, sedangkan <em>error bar</em> berbasis <span class="math inline">\(SE\)</span> atau CI menunjukkan ketepatan rata-rata.</li>
+<li><strong>Selalu sebutkan definisi <em>error bar</em>:</strong> Cantumkan pada keterangan gambar apakah garis galat menyatakan <span class="math inline">\(SD\)</span>, <span class="math inline">\(SE\)</span>, atau CI 95% agar tidak menimbulkan salah tafsir.</li>
+</ul>
 <hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
 </section>
 </section>
@@ -831,6 +857,12 @@ window.Quarto = {
 <h3 data-number="6.6.2" class="anchored" data-anchor-id="confidence-interval-selang-kepercayaan"><span class="header-section-number">6.6.2</span> Confidence Interval (Selang Kepercayaan)</h3>
 <p>Selang kepercayaan memberikan rentang nilai yang masuk akal bagi parameter:</p>
 <p><span class="math display">\[\text{Point estimate} \pm \underbrace{\text{nilai kritis} \times SE}_{\text{margin of error}}\]</span></p>
+<p>Sebagai panduan cepat memilih distribusi nilai kritis:</p>
+<ul>
+<li>Gunakan <strong><span class="math inline">\(z\)</span></strong> untuk mean apabila <span class="math inline">\(\sigma\)</span> populasi diketahui dan populasi normal (atau <span class="math inline">\(n\)</span> cukup besar).</li>
+<li>Gunakan <strong><span class="math inline">\(t\)</span></strong> (<span class="math inline">\(df = n - 1\)</span>) untuk mean apabila <span class="math inline">\(\sigma\)</span> tidak diketahui dan ditaksir dengan <span class="math inline">\(s\)</span> (kondisi paling umum dalam praktik).</li>
+<li>Gunakan <strong><span class="math inline">\(z\)</span></strong> untuk proporsi apabila syarat <span class="math inline">\(n\hat{p} \ge 10\)</span> dan <span class="math inline">\(n(1 - \hat{p}) \ge 10\)</span> terpenuhi; jika sampel kecil atau proporsi sangat ekstrem, metode seperti selang <em>Wilson</em> lebih disarankan.</li>
+</ul>
 <section id="ci-untuk-mean-sigma-diketahui-z" class="level4">
 <h4 class="anchored" data-anchor-id="ci-untuk-mean-sigma-diketahui-z">CI untuk Mean, <span class="math inline">\(\sigma\)</span> Diketahui (<span class="math inline">\(z\)</span>)</h4>
 <p><span class="math display">\[\bar{x} \pm z_{\alpha/2} \frac{\sigma}{\sqrt{n}}\]</span></p>
@@ -1114,6 +1146,10 @@ attr(,"conf.level")
 </table>
 </div>
 </div>
+</section>
+<section id="trade-off-antara-presisi-dan-tingkat-kepercayaan" class="level3" data-number="6.6.5">
+<h3 data-number="6.6.5" class="anchored" data-anchor-id="trade-off-antara-presisi-dan-tingkat-kepercayaan"><span class="header-section-number">6.6.5</span> Trade-off Antara Presisi dan Tingkat Kepercayaan</h3>
+<p>Untuk ukuran sampel yang tetap, menaikkan tingkat kepercayaan (misalnya dari <span class="math inline">\(95\%\)</span> ke <span class="math inline">\(99\%\)</span>) selalu memperlebar selang — artinya kepastian meningkat, tetapi taksirannya menjadi kurang tajam. Sebaliknya, mempersempit selang dengan menurunkan tingkat kepercayaan membuat risiko selang meleset dari parameter ikut naik. Jika ingin <strong>selang yang sempit sekaligus kepercayaan tinggi</strong>, satu-satunya cara adalah memperbesar ukuran sampel <span class="math inline">\(n\)</span> atau menekan variabilitas pengukuran.</p>
 <hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
 </section>
 </section>
@@ -1192,7 +1228,13 @@ attr(,"conf.level")
 <blockquote class="blockquote">
 <p><strong>Ukuran sampel tidak menyembuhkan bias.</strong> Rumus di atas hanya mengendalikan galat acak. Jika metode sampling bias (Pertemuan 3), sampel sebesar apa pun tetap menghasilkan selang yang presisi di tempat yang salah.</p>
 </blockquote>
+<section id="menyesuaikan-ukuran-sampel-untuk-non-respons" class="level3" data-number="6.7.1">
+<h3 data-number="6.7.1" class="anchored" data-anchor-id="menyesuaikan-ukuran-sampel-untuk-non-respons"><span class="header-section-number">6.7.1</span> Menyesuaikan Ukuran Sampel untuk Non-Respons</h3>
+<p>Rumus ukuran sampel menghasilkan jumlah <strong>data valid yang terkumpul</strong>, bukan jumlah undangan survei yang disebar. Dalam survei lapangan atau kuesioner daring, sebagian responden biasanya tidak menjawab atau datanya tidak lengkap. Jika tingkat respons (<em>response rate</em>) diperkirakan sebesar <span class="math inline">\(r\)</span> (misalnya <span class="math inline">\(80\%\)</span> atau <span class="math inline">\(0{,}80\)</span>), jumlah target yang perlu dihubungi adalah:</p>
+<p><span class="math display">\[n_{\text{undang}} = \left\lceil \frac{n}{r} \right\rceil\]</span></p>
+<p>Sebagai contoh, jika perhitungan menuntut <span class="math inline">\(n = 1.068\)</span> responden dan perkiraan tingkat respons adalah <span class="math inline">\(80\%\)</span>, peneliti sebaiknya mengundang <span class="math inline">\(\lceil 1.068 / 0{,}80 \rceil = 1.335\)</span> calon responden agar jumlah akhir tetap mencukupi.</p>
 <hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
+</section>
 </section>
 <section id="studi-kasus-komprehensif-survei-adopsi-qris-umkm" class="level2" data-number="6.8">
 <h2 data-number="6.8" class="anchored" data-anchor-id="studi-kasus-komprehensif-survei-adopsi-qris-umkm"><span class="header-section-number">6.8</span> Studi Kasus Komprehensif: Survei Adopsi QRIS UMKM</h2>
@@ -1461,17 +1503,19 @@ attr(,"conf.level")
 <section id="kesalahan-umum-dalam-sampling-distribution-dan-estimasi" class="level2" data-number="6.10">
 <h2 data-number="6.10" class="anchored" data-anchor-id="kesalahan-umum-dalam-sampling-distribution-dan-estimasi"><span class="header-section-number">6.10</span> Kesalahan Umum dalam Sampling Distribution dan Estimasi</h2>
 <ol type="1">
-<li><strong>Menyamakan distribusi sampel dengan distribusi sampling</strong> — yang pertama berisi data individu, yang kedua berisi statistik dari banyak sampel.</li>
-<li><strong>Mengira CLT membuat data menjadi normal</strong> — CLT berbicara tentang distribusi rata-rata (<span class="math inline">\(\bar{x}\)</span>), bukan data individu.</li>
-<li><strong>Menganggap <span class="math inline">\(n \ge 30\)</span> selalu cukup</strong> — data yang sangat menceng atau ber-outlier bisa membutuhkan <span class="math inline">\(n\)</span> lebih besar.</li>
-<li><strong>Menyamakan SD dan SE</strong> — SD mengukur keragaman individu; SE mengukur ketepatan taksiran.</li>
-<li><strong>Memakai <span class="math inline">\(z\)</span> padahal <span class="math inline">\(\sigma\)</span> tidak diketahui dan <span class="math inline">\(n\)</span> kecil</strong> — gunakan distribusi <span class="math inline">\(t\)</span>.</li>
-<li><strong>Menafsirkan CI sebagai peluang parameter berada di dalam selang tertentu</strong>, atau sebagai rentang nilai individu.</li>
+<li><strong>Tertukar antara distribusi sampel dan distribusi sampling</strong> — distribusi sampel berisi skor tiap individu, sedangkan distribusi sampling berisi statistik (seperti <span class="math inline">\(\bar{x}\)</span>) dari banyak sampel.</li>
+<li><strong>Mengira CLT menormalkan data mentah</strong> — CLT hanya menjamin distribusi <em>rata-rata</em> sampel mendekati normal, bukan mengubah bentuk distribusi data individu.</li>
+<li><strong>Menganggap batas <span class="math inline">\(n \ge 30\)</span> berlaku mutlak</strong> — pada data yang sangat menceng atau sarat <em>outlier</em>, sampel berukuran <span class="math inline">\(30\)</span> sering kali masih belum cukup.</li>
+<li><strong>Mencampuradukkan SD dan SE</strong> — simpangan baku (<span class="math inline">\(s\)</span>) menggambarkan keragaman antar-individu; <em>standard error</em> (<span class="math inline">\(SE\)</span>) mengukur ketepatan statistik dalam menaksir parameter.</li>
+<li><strong>Tetap memakai <span class="math inline">\(z\)</span> ketika <span class="math inline">\(\sigma\)</span> tidak diketahui pada <span class="math inline">\(n\)</span> kecil</strong> — gunakan distribusi <span class="math inline">\(t\)</span> agar ketidakpastian penaksiran <span class="math inline">\(s\)</span> ikut diperhitungkan.</li>
+<li><strong>Menafsirkan CI sebagai peluang bahwa <span class="math inline">\(\mu\)</span> ada di dalam selang</strong>, atau mengira CI adalah rentang nilai bagi <span class="math inline">\(95\%\)</span> individu dalam populasi.</li>
 <li><strong>Membulatkan ukuran sampel ke bawah</strong> — selalu bulatkan ke atas (<code>ceiling()</code>).</li>
 <li><strong>Mengira ukuran populasi menentukan ukuran sampel</strong> — untuk populasi besar, yang menentukan adalah <em>margin of error</em>, tingkat kepercayaan, dan variabilitas.</li>
 <li><strong>Mengira sampel besar menghilangkan bias</strong> — ukuran sampel hanya mengecilkan galat acak.</li>
 <li><strong>Memakai pendekatan normal untuk proporsi saat <span class="math inline">\(n\hat{p}\)</span> atau <span class="math inline">\(n(1 - \hat{p})\)</span> kurang dari 10</strong>.</li>
 <li><strong>Melaporkan <em>point estimate</em> tanpa selang atau <span class="math inline">\(n\)</span></strong> — pembaca tidak dapat menilai ketepatannya.</li>
+<li><strong>Mengabaikan syarat independensi sampel</strong> — jika pengamatan saling berkorelasi (misalnya pengukuran berulang pada individu yang sama), rumus <span class="math inline">\(SE = s/\sqrt{n}\)</span> akan meremehkan ketidakpastian.</li>
+<li><strong>Langsung menyimpulkan “tidak ada perbedaan” hanya karena dua CI sedikit tumpang tindih</strong> — penilaian perbedaan dua kelompok tetap memerlukan uji atau selang selisih dua parameter.</li>
 </ol>
 <hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
 </section>
@@ -1622,16 +1666,26 @@ attr(,"conf.level")
 <section id="rangkuman-dan-kesimpulan" class="level2" data-number="6.13">
 <h2 data-number="6.13" class="anchored" data-anchor-id="rangkuman-dan-kesimpulan"><span class="header-section-number">6.13</span> Rangkuman dan Kesimpulan</h2>
 <ol type="1">
-<li>Distribusi sampling menggambarkan bagaimana sebuah statistik bervariasi dari sampel ke sampel; ia adalah fondasi seluruh statistika inferensial.</li>
-<li><span class="math inline">\(\bar{x}\)</span> dan <span class="math inline">\(\hat{p}\)</span> adalah penaksir tak bias dengan <span class="math inline">\(SE\)</span> masing-masing <span class="math inline">\(\sigma / \sqrt{n}\)</span> dan <span class="math inline">\(\sqrt{p(1 - p) / n}\)</span>.</li>
-<li>CLT menjamin distribusi <span class="math inline">\(\bar{x}\)</span> mendekati normal untuk <span class="math inline">\(n\)</span> cukup besar, apa pun bentuk populasinya; makin menceng populasi, makin besar <span class="math inline">\(n\)</span> yang dibutuhkan.</li>
-<li><span class="math inline">\(SE\)</span> bukan <span class="math inline">\(SD\)</span>: <span class="math inline">\(SE\)</span> mengecil sebanding <span class="math inline">\(1/\sqrt{n}\)</span> — presisi dua kali lipat membutuhkan sampel empat kali lipat.</li>
+<li>Distribusi sampling memetakan variasi sebuah statistik dari satu sampel ke sampel lain dan menjadi landasan seluruh statistika inferensial.</li>
+<li>Statistik <span class="math inline">\(\bar{x}\)</span> dan <span class="math inline">\(\hat{p}\)</span> merupakan penaksir tak bias bagi <span class="math inline">\(\mu\)</span> dan <span class="math inline">\(p\)</span>, dengan ketepatan yang diukur oleh <span class="math inline">\(SE\)</span> masing-masing <span class="math inline">\(\sigma / \sqrt{n}\)</span> dan <span class="math inline">\(\sqrt{p(1 - p) / n}\)</span>.</li>
+<li>Berkat CLT, distribusi <span class="math inline">\(\bar{x}\)</span> mendekati normal bila <span class="math inline">\(n\)</span> memadai, apa pun bentuk populasi asalnya — makin menceng populasi, makin besar <span class="math inline">\(n\)</span> yang diperlukan.</li>
+<li><span class="math inline">\(SE\)</span> berbeda dari <span class="math inline">\(SD\)</span>: memperkecil <span class="math inline">\(SE\)</span> menjadi setengahnya menuntut ukuran sampel empat kali lipat (<span class="math inline">\(SE \propto 1/\sqrt{n}\)</span>).</li>
 <li>Selang kepercayaan <span class="math inline">\(= \text{point estimate} \pm \text{nilai kritis} \times SE\)</span>. Gunakan <span class="math inline">\(z\)</span> bila <span class="math inline">\(\sigma\)</span> diketahui, <span class="math inline">\(t\)</span> bila <span class="math inline">\(\sigma\)</span> ditaksir. Kepercayaan 95% adalah sifat prosedur, bukan peluang untuk satu selang.</li>
 <li>Ukuran sampel dapat direncanakan dari <em>margin of error</em> yang diinginkan tetapi tidak dapat menyembuhkan bias sampling.</li>
+<li>Ketika distribusi data sangat menceng atau ukuran sampel terbatas, <em>bootstrap</em> dapat dipakai untuk memeriksa apakah pendekatan normal/CLT sudah cukup layak digunakan.</li>
 </ol>
 <blockquote class="blockquote">
 <p><strong>Jembatan ke sesi berikutnya:</strong> Tugas 2 latihan tadi bertanya, <em>“jika mesin bekerja benar, seberapa jarang hasil seperti ini?”</em> Pertanyaan itulah inti uji hipotesis di Pertemuan 10: <span class="math inline">\(H_0\)</span>, <span class="math inline">\(H_1\)</span>, tingkat signifikansi, <em>p-value</em>, dan kesalahan Tipe I dan II.</p>
 </blockquote>
+<hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
+</section>
+<section id="referensi-pendukung" class="level2" data-number="6.14">
+<h2 data-number="6.14" class="anchored" data-anchor-id="referensi-pendukung"><span class="header-section-number">6.14</span> Referensi Pendukung</h2>
+<ul>
+<li>Modul/slide perkuliahan <em>“Introduction to Statistics (SDT-1102)”</em> — Pertemuan 9: Sampling Distribution dan Estimasi.</li>
+<li>Buku teks pengantar statistika pada bab <em>Sampling Distributions</em> dan <em>Confidence Intervals</em>.</li>
+<li>Dokumentasi resmi R: <code>?pnorm</code>, <code>?qnorm</code>, <code>?qt</code>, <code>?t.test</code>, <code>?replicate</code>, <code>?sample</code> (dapat diakses langsung di R/RStudio).</li>
+</ul>
 
 
 </section>

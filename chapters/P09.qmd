@@ -1,5 +1,7 @@
 # Sampling Distribution
 
+Bab ini menjadi jembatan utama menuju **statistika inferensial**. Jika sebelumnya kita hanya meringkas data yang ada di tangan, mulai di sini kita belajar bagaimana satu sampel acak dipakai untuk menaksir parameter populasi yang tidak diketahui sekaligus mengukur seberapa besar ketidakpastian taksiran tersebut.
+
 ## Tiga Distribusi yang Harus Dibedakan
 
 | Distribusi | Isinya | Jumlah nilai | Contoh |
@@ -94,6 +96,7 @@ Kurva merah adalah distribusi normal dengan mean $\mu$ dan SD $\sigma / \sqrt{n}
 
 1. Distribusi semakin sempit.
 2. Bentuknya semakin mendekati normal meskipun populasinya menjulur kanan.
+3. Penaksir $\bar{x}$ semakin konsisten mengumpul di sekitar parameter populasi $\mu$ karena varians sampling $\sigma^2 / n$ mengecil.
 
 <hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
 
@@ -104,6 +107,8 @@ Kurva merah adalah distribusi normal dengan mean $\mu$ dan SD $\sigma / \sqrt{n}
 $$\bar{x} \approx N\left(\mu, \frac{\sigma^2}{n}\right)$$
 
 CLT adalah alasan mengapa distribusi normal muncul di mana-mana dalam statistika inferensial — bukan karena data selalu normal, tetapi karena **rata-rata dari data cenderung normal**.
+
+> **Syarat berlakunya CLT:** (1) pengamatan diambil secara **acak dan independen** (jika pengambilan sampel tanpa pengembalian, ukuran sampel sebaiknya kurang dari $10\%$ populasi), (2) ukuran sampel $n$ cukup besar sesuai tingkat kemencengan populasi, dan (3) populasi memiliki rata-rata dan varians yang berhingga. Jika metode pengambilan sampel bias, CLT tidak dapat memperbaiki hasil yang melenceng.
 
 ### Demonstrasi pada Tiga Bentuk Populasi
 
@@ -213,6 +218,10 @@ par(mfrow = c(1, 1))
 
 Dengan $n = 20$ ($np = 1{,}6$), distribusi $\hat{p}$ sangat menceng dan "berbatang" — pendekatan normal buruk. Dengan $n = 300$ ($np = 24$), pendekatan normal sangat baik.
 
+### Mengapa Syarat $np \ge 10$ dan $n(1 - p) \ge 10$ Penting?
+
+Proporsi selalu terbatas antara $0$ dan $1$. Jika $p$ sangat dekat dengan $0$ (kejadian langka) atau sangat dekat dengan $1$, distribusi binomialnya "mentok" di salah satu batas sehingga menjadi menceng dan diskrit. Syarat $np \ge 10$ dan $n(1 - p) \ge 10$ memastikan masih ada cukup banyak kejadian sukses maupun gagal di kedua sisi, sehingga bentuk distribusinya cukup simetris untuk dihampiri kurva normal.
+
 <hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
 
 ## Standard Error
@@ -258,6 +267,13 @@ text(c(100, 400), sigma / sqrt(c(100, 400)), pos = 3,
      labels = paste0("n = ", c(100, 400), "\nSE = ", round(sigma / sqrt(c(100, 400)), 2)))
 ```
 
+### Mengapa Standard Error Penting dalam Pelaporan Data?
+
+Dalam laporan riset maupun grafik batang/titik dengan *error bar*, penulis sering menampilkan $\bar{x} \pm SE$ atau selang kepercayaan 95%. Keduanya membantu pembaca menilai seberapa stabil taksiran rata-rata jika survei diulang, sekaligus mencegah pembaca terkecoh oleh perbedaan kecil yang sebenarnya masih berada dalam rentang galat sampling.
+
+* **Jangan tertukar saat membaca grafik:** *Error bar* berbasis $SD$ menunjukkan sebaran data individu, sedangkan *error bar* berbasis $SE$ atau CI menunjukkan ketepatan rata-rata.
+* **Selalu sebutkan definisi *error bar*:** Cantumkan pada keterangan gambar apakah garis galat menyatakan $SD$, $SE$, atau CI 95% agar tidak menimbulkan salah tafsir.
+
 <hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
 
 ## Estimasi
@@ -280,6 +296,12 @@ Kelemahan *point estimate*: hampir pasti tidak tepat sama dengan parameter, dan 
 Selang kepercayaan memberikan rentang nilai yang masuk akal bagi parameter:
 
 $$\text{Point estimate} \pm \underbrace{\text{nilai kritis} \times SE}_{\text{margin of error}}$$
+
+Sebagai panduan cepat memilih distribusi nilai kritis:
+
+* Gunakan **$z$** untuk mean apabila $\sigma$ populasi diketahui dan populasi normal (atau $n$ cukup besar).
+* Gunakan **$t$** ($df = n - 1$) untuk mean apabila $\sigma$ tidak diketahui dan ditaksir dengan $s$ (kondisi paling umum dalam praktik).
+* Gunakan **$z$** untuk proporsi apabila syarat $n\hat{p} \ge 10$ dan $n(1 - \hat{p}) \ge 10$ terpenuhi; jika sampel kecil atau proporsi sangat ekstrem, metode seperti selang *Wilson* lebih disarankan.
 
 #### CI untuk Mean, $\sigma$ Diketahui ($z$)
 
@@ -423,6 +445,10 @@ dimnames(tabel_lebar) <- list(c("n = 20", "n = 80", "n = 320"),
 knitr::kable(tabel_lebar, caption = "Lebar CI (s = 3) menurut ukuran sampel dan tingkat kepercayaan")
 ```
 
+### Trade-off Antara Presisi dan Tingkat Kepercayaan
+
+Untuk ukuran sampel yang tetap, menaikkan tingkat kepercayaan (misalnya dari $95\%$ ke $99\%$) selalu memperlebar selang — artinya kepastian meningkat, tetapi taksirannya menjadi kurang tajam. Sebaliknya, mempersempit selang dengan menurunkan tingkat kepercayaan membuat risiko selang meleset dari parameter ikut naik. Jika ingin **selang yang sempit sekaligus kepercayaan tinggi**, satu-satunya cara adalah memperbesar ukuran sampel $n$ atau menekan variabilitas pengukuran.
+
 <hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
 
 ## Menentukan Ukuran Sampel
@@ -448,6 +474,14 @@ caption = "Ukuran sampel survei proporsi (p = 0,5; kepercayaan 95%)")
 Survei nasional dengan *margin of error* sekitar $\pm 3\%$ memerlukan sekitar 1.000–1.100 responden, berapa pun ukuran populasinya (asalkan populasi jauh lebih besar dari sampel). Memperkecil *margin of error* dari 2% ke 1% memerlukan sampel **empat kali lipat**.
 
 > **Ukuran sampel tidak menyembuhkan bias.** Rumus di atas hanya mengendalikan galat acak. Jika metode sampling bias (Pertemuan 3), sampel sebesar apa pun tetap menghasilkan selang yang presisi di tempat yang salah.
+
+### Menyesuaikan Ukuran Sampel untuk Non-Respons
+
+Rumus ukuran sampel menghasilkan jumlah **data valid yang terkumpul**, bukan jumlah undangan survei yang disebar. Dalam survei lapangan atau kuesioner daring, sebagian responden biasanya tidak menjawab atau datanya tidak lengkap. Jika tingkat respons (*response rate*) diperkirakan sebesar $r$ (misalnya $80\%$ atau $0{,}80$), jumlah target yang perlu dihubungi adalah:
+
+$$n_{\text{undang}} = \left\lceil \frac{n}{r} \right\rceil$$
+
+Sebagai contoh, jika perhitungan menuntut $n = 1.068$ responden dan perkiraan tingkat respons adalah $80\%$, peneliti sebaiknya mengundang $\lceil 1.068 / 0{,}80 \rceil = 1.335$ calon responden agar jumlah akhir tetap mencukupi.
 
 <hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
 
@@ -651,17 +685,19 @@ Sebuah media menulis: *"Dengan CI 95% [62%, 68%], berarti 95% warga memiliki tin
 
 ## Kesalahan Umum dalam Sampling Distribution dan Estimasi
 
-1. **Menyamakan distribusi sampel dengan distribusi sampling** — yang pertama berisi data individu, yang kedua berisi statistik dari banyak sampel.
-2. **Mengira CLT membuat data menjadi normal** — CLT berbicara tentang distribusi rata-rata ($\bar{x}$), bukan data individu.
-3. **Menganggap $n \ge 30$ selalu cukup** — data yang sangat menceng atau ber-outlier bisa membutuhkan $n$ lebih besar.
-4. **Menyamakan SD dan SE** — SD mengukur keragaman individu; SE mengukur ketepatan taksiran.
-5. **Memakai $z$ padahal $\sigma$ tidak diketahui dan $n$ kecil** — gunakan distribusi $t$.
-6. **Menafsirkan CI sebagai peluang parameter berada di dalam selang tertentu**, atau sebagai rentang nilai individu.
+1. **Tertukar antara distribusi sampel dan distribusi sampling** — distribusi sampel berisi skor tiap individu, sedangkan distribusi sampling berisi statistik (seperti $\bar{x}$) dari banyak sampel.
+2. **Mengira CLT menormalkan data mentah** — CLT hanya menjamin distribusi *rata-rata* sampel mendekati normal, bukan mengubah bentuk distribusi data individu.
+3. **Menganggap batas $n \ge 30$ berlaku mutlak** — pada data yang sangat menceng atau sarat *outlier*, sampel berukuran $30$ sering kali masih belum cukup.
+4. **Mencampuradukkan SD dan SE** — simpangan baku ($s$) menggambarkan keragaman antar-individu; *standard error* ($SE$) mengukur ketepatan statistik dalam menaksir parameter.
+5. **Tetap memakai $z$ ketika $\sigma$ tidak diketahui pada $n$ kecil** — gunakan distribusi $t$ agar ketidakpastian penaksiran $s$ ikut diperhitungkan.
+6. **Menafsirkan CI sebagai peluang bahwa $\mu$ ada di dalam selang**, atau mengira CI adalah rentang nilai bagi $95\%$ individu dalam populasi.
 7. **Membulatkan ukuran sampel ke bawah** — selalu bulatkan ke atas (`ceiling()`).
 8. **Mengira ukuran populasi menentukan ukuran sampel** — untuk populasi besar, yang menentukan adalah *margin of error*, tingkat kepercayaan, dan variabilitas.
 9. **Mengira sampel besar menghilangkan bias** — ukuran sampel hanya mengecilkan galat acak.
 10. **Memakai pendekatan normal untuk proporsi saat $n\hat{p}$ atau $n(1 - \hat{p})$ kurang dari 10**.
 11. **Melaporkan *point estimate* tanpa selang atau $n$** — pembaca tidak dapat menilai ketepatannya.
+12. **Mengabaikan syarat independensi sampel** — jika pengamatan saling berkorelasi (misalnya pengukuran berulang pada individu yang sama), rumus $SE = s/\sqrt{n}$ akan meremehkan ketidakpastian.
+13. **Langsung menyimpulkan "tidak ada perbedaan" hanya karena dua CI sedikit tumpang tindih** — penilaian perbedaan dua kelompok tetap memerlukan uji atau selang selisih dua parameter.
 
 <hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
 
@@ -708,11 +744,20 @@ Sebuah media menulis: *"Dengan CI 95% [62%, 68%], berarti 95% warga memiliki tin
 
 ## Rangkuman dan Kesimpulan
 
-1. Distribusi sampling menggambarkan bagaimana sebuah statistik bervariasi dari sampel ke sampel; ia adalah fondasi seluruh statistika inferensial.
-2. $\bar{x}$ dan $\hat{p}$ adalah penaksir tak bias dengan $SE$ masing-masing $\sigma / \sqrt{n}$ dan $\sqrt{p(1 - p) / n}$.
-3. CLT menjamin distribusi $\bar{x}$ mendekati normal untuk $n$ cukup besar, apa pun bentuk populasinya; makin menceng populasi, makin besar $n$ yang dibutuhkan.
-4. $SE$ bukan $SD$: $SE$ mengecil sebanding $1/\sqrt{n}$ — presisi dua kali lipat membutuhkan sampel empat kali lipat.
+1. Distribusi sampling memetakan variasi sebuah statistik dari satu sampel ke sampel lain dan menjadi landasan seluruh statistika inferensial.
+2. Statistik $\bar{x}$ dan $\hat{p}$ merupakan penaksir tak bias bagi $\mu$ dan $p$, dengan ketepatan yang diukur oleh $SE$ masing-masing $\sigma / \sqrt{n}$ dan $\sqrt{p(1 - p) / n}$.
+3. Berkat CLT, distribusi $\bar{x}$ mendekati normal bila $n$ memadai, apa pun bentuk populasi asalnya — makin menceng populasi, makin besar $n$ yang diperlukan.
+4. $SE$ berbeda dari $SD$: memperkecil $SE$ menjadi setengahnya menuntut ukuran sampel empat kali lipat ($SE \propto 1/\sqrt{n}$).
 5. Selang kepercayaan $= \text{point estimate} \pm \text{nilai kritis} \times SE$. Gunakan $z$ bila $\sigma$ diketahui, $t$ bila $\sigma$ ditaksir. Kepercayaan 95% adalah sifat prosedur, bukan peluang untuk satu selang.
 6. Ukuran sampel dapat direncanakan dari *margin of error* yang diinginkan tetapi tidak dapat menyembuhkan bias sampling.
+7. Ketika distribusi data sangat menceng atau ukuran sampel terbatas, *bootstrap* dapat dipakai untuk memeriksa apakah pendekatan normal/CLT sudah cukup layak digunakan.
 
 > **Jembatan ke sesi berikutnya:** Tugas 2 latihan tadi bertanya, *"jika mesin bekerja benar, seberapa jarang hasil seperti ini?"* Pertanyaan itulah inti uji hipotesis di Pertemuan 10: $H_0$, $H_1$, tingkat signifikansi, *p-value*, dan kesalahan Tipe I dan II.
+
+<hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
+
+## Referensi Pendukung
+
+* Modul/slide perkuliahan *"Introduction to Statistics (SDT-1102)"* — Pertemuan 9: Sampling Distribution dan Estimasi.
+* Buku teks pengantar statistika pada bab *Sampling Distributions* dan *Confidence Intervals*.
+* Dokumentasi resmi R: `?pnorm`, `?qnorm`, `?qt`, `?t.test`, `?replicate`, `?sample` (dapat diakses langsung di R/RStudio).

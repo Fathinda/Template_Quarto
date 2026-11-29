@@ -1,5 +1,7 @@
 # Konsep dan Uji Hipotesis
 
+Dalam analisis data, perbedaan antara angka sampel dan klaim atau target sering kali muncul begitu saja akibat variasi acak saat pengambilan sampel. **Uji hipotesis** memberi kerangka objektif untuk membedakan mana selisih yang masih wajar terjadi karena kebetulan (*random noise*) dan mana selisih yang cukup kuat menunjukkan adanya perubahan atau efek nyata (*signal*).
+
 ## Logika Uji Hipotesis
 
 Dalam sidang pengadilan berlaku asas praduga tak bersalah: terdakwa dianggap tidak bersalah sampai jaksa menghadirkan bukti yang cukup kuat untuk meyakinkan hakim sebaliknya. Jika bukti kurang kuat, putusannya adalah "tidak terbukti bersalah" — bukan "terbukti tidak bersalah". Hakim juga bisa keliru: menghukum orang yang tidak bersalah, atau membebaskan orang yang bersalah.
@@ -74,6 +76,8 @@ Jika mesin benar, rata-rata yang meleset $2{,}4$ gram atau lebih (ke arah mana p
 
 > **Tentukan arah sebelum melihat data.** Memilih uji satu arah setelah melihat arah selisih pada data adalah kecurangan: *p-value* menjadi separuhnya secara tidak sah. Jika ragu, gunakan uji dua arah.
 
+Sebagai patokan praktis, **uji dua arah** adalah pilihan *default* yang paling aman dalam riset ilmiah karena tetap peka terhadap penyimpangan di kedua sisi (lebih besar maupun lebih kecil). Uji satu arah hanya layak dipakai apabila secara teori atau konteks keputusan, penyimpangan ke arah berlawanan memang tidak relevan atau tidak bermakna untuk ditindaklanjuti.
+
 <hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
 
 ## Komponen Uji Hipotesis
@@ -81,6 +85,10 @@ Jika mesin benar, rata-rata yang meleset $2{,}4$ gram atau lebih (ke arah mana p
 ### Tingkat Signifikansi ($\alpha$)
 
 $\alpha$ adalah batas peluang kesalahan Tipe I yang bersedia kita tanggung — peluang menolak $H_0$ padahal $H_0$ benar. Nilai yang umum: $0{,}05$; $0{,}01$; atau $0{,}10$. $\alpha$ ditetapkan sebelum data dianalisis, berdasarkan seberapa mahal akibat kesalahan Tipe I.
+
+* Gunakan **$\alpha = 0{,}01$** (lebih ketat) jika kesalahan Tipe I berdampak besar atau mahal, misalnya menyetujui obat baru yang sebenarnya tidak efektif atau menghentikan lini produksi secara keliru.
+* Gunakan **$\alpha = 0{,}05$** sebagai standar umum di banyak penelitian akademik dan bisnis.
+* Gunakan **$\alpha = 0{,}10$** (lebih longgar) pada studi eksploratif awal atau skrining dini ketika kita lebih khawatir melewatkan sinyal potensial (kesalahan Tipe II).
 
 ### Statistik Uji
 
@@ -168,6 +176,13 @@ Kedua pendekatan selalu memberi keputusan yang sama. Pendekatan *p-value* lebih 
 
 > **"Gagal menolak $H_0$" tidak sama dengan "$H_0$ benar".** Sama seperti "tidak terbukti bersalah" tidak berarti "terbukti tidak bersalah". Bisa jadi efeknya memang ada tetapi sampel kita terlalu kecil untuk mendeteksinya.
 
+### Batas Keputusan dan Zona Abu-Abu
+
+Meski $\alpha = 0{,}05$ dipakai sebagai batas keputusan biner (*tolak* vs *gagal menolak*), kekuatan bukti sebenarnya bersifat kontinu. Hasil dengan $p = 0{,}048$ dan $p = 0{,}052$ memiliki kekuatan bukti yang hampir identik terhadap $H_0$, sehingga tidak bijak memperlakukan angka $0{,}05$ seperti jurang pemisah yang mutlak.
+
+* **Laporkan *p-value* persisnya** (misalnya $p = 0{,}048$ atau $p = 0{,}062$), bukan hanya menulis "$p < 0{,}05$" atau "tidak signifikan".
+* **Untuk hasil di zona abu-abu** (sekitar $0{,}03\text{–}0{,}08$), pertimbangkan pengumpulan data lanjutan atau replikasi sebelum mengambil keputusan yang berbiaya besar.
+
 <hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
 
 ## Prosedur Lima Langkah
@@ -229,6 +244,14 @@ uji_z(xbar = 50.1, mu0 = 48, sigma = 10, n = 50, arah = "kanan")
 
 > **Perhatikan:** Jika asosiasi konsumen memakai uji dua arah, *p-value*-nya menjadi dua kali lipat (sekitar $0{,}14$). Arah uji harus ditentukan dari pertanyaan penelitian sebelum melihat data.
 
+### Memeriksa Asumsi Sebelum Menghitung Statistik Uji
+
+Sebelum langsung memasukkan angka ke rumus uji $z$, ada tiga syarat dasar yang perlu dipastikan:
+
+* **Acak dan independen:** Sampel diambil secara acak dan pengamatan tidak saling memengaruhi.
+* **Kejelasan $\sigma$:** Uji $z$ mengasumsikan simpangan baku populasi $\sigma$ benar-benar diketahui (misalnya dari standar mesin atau data historis panjang); jika $\sigma$ tidak diketahui, gunakan uji $t$.
+* **Kecukupan $n$:** Jika populasi sangat menceng, pastikan $n$ cukup besar agar pendekatan normal melalui CLT tetap valid.
+
 <hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
 
 ## Hubungan Uji Dua Arah dan Selang Kepercayaan
@@ -237,6 +260,7 @@ Uji dua arah dengan taraf $\alpha$ setara dengan memeriksa apakah $\mu_0$ berada
 
 * $\mu_0$ di luar CI 95% $\iff$ tolak $H_0$ pada $\alpha = 0{,}05$ (dua arah).
 * $\mu_0$ di dalam CI 95% $\iff$ gagal menolak $H_0$.
+* Makin jauh $\mu_0$ dari batas selang kepercayaan, makin kecil *p-value*-nya (bukti melawan $H_0$ makin kuat).
 
 ```{r}
 ci <- 247.6 + c(-1, 1) * qnorm(0.975) * 6 / sqrt(36)
@@ -263,6 +287,10 @@ Selang kepercayaan lebih informatif: selain keputusan, ia menunjukkan rentang ni
 | **Tes penyakit** ($H_0$: sehat) | Orang sehat didiagnosis sakit | Orang sakit tidak terdeteksi |
 | **Filter spam** ($H_0$: bukan spam) | Email penting masuk folder spam | Spam lolos ke kotak masuk |
 | **Uji A/B** ($H_0$: desain baru tidak lebih baik) | Meluncurkan desain yang sebenarnya tidak lebih baik | Melewatkan desain yang sebenarnya lebih baik |
+
+### Mengapa Tidak Sekalian Membuat $\alpha = 0{,}0001$?
+
+Jika kesalahan Tipe I ingin ditekan hampir ke nol dengan memasang $\alpha$ sangat kecil, ambang bukti untuk menolak $H_0$ menjadi luar biasa ketat. Akibatnya, efek nyata yang sebenarnya ada justru sering gagal lolos dan memicu lonjakan kesalahan Tipe II ($\beta$ naik, *power* anjlok). Karena itu, pemilihan $\alpha$ selalu mencari titik keseimbangan antara risiko salah menuduh dan risiko melewatkan temuan penting.
 
 ### Simulasi: Kesalahan Tipe I Terjadi Sekitar $\alpha$ dari Waktu
 
@@ -363,6 +391,12 @@ knitr::kable(rbind(
 
 Selisih $0{,}2$ gram per kemasan ($0{,}08\%$) kemungkinan tidak penting secara praktis, meskipun signifikan secara statistik pada $n = 100.000$. Karena itu, selalu laporkan besar efek (selisih dan selang kepercayaannya), bukan hanya *p-value*.
 
+Salah satu ukuran besar efek terstandar yang sering dipakai untuk rata-rata satu sampel adalah **Cohen's $d$**:
+
+$$d = \frac{\bar{x} - \mu_0}{s}$$
+
+Berbeda dengan statistik uji $z$ atau $t$ yang ikut membesar saat $n$ diperbesar, $d$ mengukur seberapa besar selisih dalam satuan simpangan baku data (tidak bergantung pada $n$). Sebagai patokan kasar menurut Cohen, $|d| \approx 0{,}2$ tergolong efek **kecil**, $0{,}5$ **sedang**, dan $0{,}8$ **besar** — meski penilaian akhir tetap bergantung pada konteks bidangnya.
+
 ### Miskonsepsi tentang P-Value
 
 | Pernyataan | Benar/Salah | Penjelasan |
@@ -397,6 +431,13 @@ Dengan $20$ uji independen, peluang setidaknya satu hasil "signifikan" padahal s
 sum(p20 <= 0.05 / 20)
 p.adjust(sort(p20)[1:3], method = "bonferroni", n = 20)
 ```
+
+### Pra-Registrasi dan Transparansi Analisis
+
+Untuk mencegah *p-hacking* maupun *HARKing* (*Hypothesizing After the Results are Known* — menyusun hipotesis setelah melihat pola data), praktik riset modern menganjurkan **pra-registrasi**: mencatat hipotesis utama, arah uji, ukuran sampel target, dan metode analisis sebelum data dikumpulkan atau dibuka.
+
+* **Analisis konfirmatori:** Uji yang memang direncanakan sejak awal untuk menjawab pertanyaan utama penelitian.
+* **Analisis eksploratori:** Temuan baru yang muncul saat menelusuri data; tetap boleh dilaporkan, tetapi harus diberi label eksploratori dan diuji ulang pada sampel baru.
 
 <hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
 
@@ -580,17 +621,19 @@ c(P_minimal_satu_false_positive = round(peluang_fp, 4),
 
 ## Kesalahan Umum dalam Uji Hipotesis
 
-1. **Menulis hipotesis tentang statistik sampel ($H_0: \bar{x} = 250$)** — hipotesis selalu tentang parameter.
-2. **Menaruh kesamaan di $H_1$** — tanda $=$, $\le$, $\ge$ selalu berada di $H_0$.
-3. **Memilih arah uji setelah melihat data** — *p-value* menjadi tidak sah.
-4. **"Menerima $H_0$"** — yang benar adalah "gagal menolak $H_0$"; ketiadaan bukti bukan bukti ketiadaan.
-5. **Menafsirkan *p-value* sebagai peluang $H_0$ benar**.
-6. **Menyamakan signifikansi statistik dengan kepentingan praktis** — selalu laporkan besar efek dan CI.
+1. **Menulis hipotesis memakai statistik sampel ($H_0: \bar{x} = 250$)** — hipotesis selalu merujuk pada parameter populasi ($\mu, p$), bukan nilai sampel.
+2. **Menempatkan tanda kesamaan pada $H_1$** — tanda $=$, $\le$, atau $\ge$ selalu menjadi bagian dari $H_0$.
+3. **Menentukan arah uji setelah mengintip hasil sampel** — trik ini memotong *p-value* secara tidak sah.
+4. **Menulis "menerima $H_0$" saat gagal menolak** — tidak cukup bukti untuk menolak $H_0$ tidak berarti $H_0$ terbukti benar.
+5. **Mengira *p-value* adalah probabilitas $H_0$ benar** — *p-value* dihitung dengan menganggap $H_0$ benar sejak awal.
+6. **Menyamaartikan signifikansi statistik dengan dampak nyata** — sampel raksasa membuat selisih remeh pun signifikan, sehingga besar efek dan CI wajib ikut dilaporkan.
 7. **Menetapkan $\alpha$ setelah melihat *p-value*** agar hasilnya "signifikan".
 8. **Menguji banyak hipotesis tanpa koreksi** — peluang *false positive* melonjak.
 9. **Mengabaikan *power* studi** — dengan sampel kecil sering gagal mendeteksi efek nyata, lalu disimpulkan "tidak ada efek".
 10. **Hanya menulis "tolak $H_0$" tanpa kesimpulan dalam konteks** — pembaca perlu tahu artinya bagi masalah nyata.
 11. **Mengabaikan konsekuensi dunia nyata saat merumuskan $H_0$** — rumusan menentukan siapa yang diuntungkan oleh keraguan.
+12. **Mengubah uji dua arah menjadi satu arah karena *p-value* nyaris signifikan** — hal ini menggandakan risiko kesalahan Tipe I secara tidak sah.
+13. **Menghitung *post-hoc power* setelah hasil gagal signifikan** — *power* semestinya dipakai saat merencanakan ukuran sampel sebelum pengumpulan data, bukan untuk menafsirkan *p-value* yang sudah besar.
 
 <hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
 
@@ -640,12 +683,13 @@ c(P_minimal_satu_false_positive = round(peluang_fp, 4),
 
 ## Rangkuman dan Kesimpulan
 
-1. Logika uji hipotesis sama dengan pengadilan: asumsikan $H_0$ benar, lalu nilai seberapa mengejutkan data; tolak $H_0$ hanya jika bukti kuat.
-2. Hipotesis dinyatakan tentang parameter; $H_0$ selalu memuat kesamaan; arah uji ditentukan dari pertanyaan penelitian sebelum melihat data.
-3. Statistik uji mengukur jarak estimasi dari $H_0$ dalam satuan $SE$. Keputusan dapat diambil dengan nilai kritis atau *p-value* — keduanya setara.
-4. *P-value* adalah peluang hasil seekstrem ini jika $H_0$ benar — bukan peluang $H_0$ benar.
+1. Kerangka uji hipotesis mirip asas praduga tak bersalah: $H_0$ dipertahankan sampai data memberi bukti yang cukup kuat untuk menolaknya.
+2. Hipotesis selalu berbicara tentang parameter populasi, $H_0$ memuat kesamaan, dan arah uji ditetapkan sebelum data dianalisis.
+3. Statistik uji mengukur posisi estimasi terhadap $H_0$ dalam satuan $SE$; pendekatan nilai kritis dan *p-value* selalu menghasilkan keputusan yang konsisten.
+4. *P-value* mengukur seberapa jarang data seperti ini muncul bila $H_0$ benar, bukan peluang bahwa $H_0$ benar.
 5. Kesalahan Tipe I ($\alpha$) dan Tipe II ($\beta$) saling tarik-menarik; hanya sampel lebih besar yang dapat mengurangi keduanya sekaligus. Rancang studi dengan *power* memadai.
 6. Signifikan secara statistik belum tentu penting secara praktis; laporkan besar efek dan selang kepercayaan, dan waspadai uji berganda.
+7. Uji hipotesis dan selang kepercayaan saling melengkapi: uji hipotesis menilai kekuatan bukti terhadap $H_0$, sedangkan selang kepercayaan menunjukkan rentang nilai parameter yang masuk akal.
 
 > **Jembatan ke sesi berikutnya:** Hari ini kita memakai uji $z$ dengan $\sigma$ diketahui sebagai kendaraan untuk memahami konsep. Pertemuan 11 membahas situasi yang jauh lebih sering dijumpai — $\sigma$ tidak diketahui — dengan uji $t$ satu sampel, dua sampel independen, dan berpasangan, beserta uji $z$ dua sampel.
 
