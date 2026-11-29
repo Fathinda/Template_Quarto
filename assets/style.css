@@ -572,6 +572,62 @@ table caption {
   }
 }
 
+/* ---------- Animasi Fade-In & Parallax ---------- */
+
+/* State awal elemen yang akan muncul saat di-scroll */
+.reveal-fade {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: opacity, transform;
+}
+
+/* State setelah masuk ke layar */
+.reveal-fade.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Latar belakang titik halus dengan efek parallax */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(44, 82, 130, 0.08) 1px, transparent 1px);
+  background-size: 26px 26px;
+  background-position: 0 var(--parallax-bg, 0px);
+}
+
+/* Parallax ringan pada foto profil penulis & figure */
+#penulis .quarto-figure-right,
+main.content figure {
+  transform: translateY(var(--parallax-el, 0px));
+  transition: transform 0.1s linear;
+  will-change: transform;
+}
+
+/* Perbaikan selector wildcard pada reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .reveal-fade {
+    opacity: 1 !important;
+  }
+}
+
 /* ---------- Cetak / Print ---------- */
 
 @media print {
