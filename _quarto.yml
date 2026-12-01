@@ -10,7 +10,7 @@ book:
   author: "Abyan Fathin Pradafi"
   date: today
   description: "Deskripsi singkat tentang buku"
-  cover-image: images/cover-e.jpg
+  cover-image: images/cover-new.jpeg
 
   sidebar:
     tools:
@@ -126,7 +126,7 @@ format:
     number-sections: true
     toc: true
   epub:
-    cover-image: images/cover-e.jpg
+    cover-image: images/cover-new.jpeg
 execute:
   freeze: auto
   echo: true
