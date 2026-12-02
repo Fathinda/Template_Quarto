@@ -121,7 +121,40 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script>
 document.addEventListener("DOMContentLoaded", () => {
   const prefersReduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (prefersReduced) return;
+
+  // 0. INDIKATOR PROGRES BACA & TOMBOL KEMBALI KE ATAS
+  const progressWrap = document.createElement("div");
+  progressWrap.id = "reading-progress";
+  progressWrap.setAttribute("aria-hidden", "true");
+  const progressBar = document.createElement("div");
+  progressBar.id = "reading-progress-bar";
+  progressWrap.appendChild(progressBar);
+  document.body.prepend(progressWrap);
+
+  const backToTop = document.createElement("button");
+  backToTop.id = "back-to-top";
+  backToTop.type = "button";
+  backToTop.setAttribute("aria-label", "Kembali ke atas");
+  backToTop.setAttribute("title", "Kembali ke atas");
+  backToTop.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>';
+  backToTop.addEventListener("click", () => {
+    window.scrollTo({ top: 0, behavior: prefersReduced ? "auto" : "smooth" });
+  });
+  document.body.appendChild(backToTop);
+
+  const updateScrollUI = () => {
+    const scrollY = window.scrollY;
+    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = docHeight > 0 ? Math.min(100, Math.max(0, (scrollY / docHeight) * 100)) : 0;
+    progressBar.style.width = `${pct}%`;
+    backToTop.classList.toggle("is-visible", scrollY > 400);
+  };
+  updateScrollUI();
+
+  if (prefersReduced) {
+    window.addEventListener("scroll", updateScrollUI, { passive: true });
+    return;
+  }
 
   // 1. FADE-IN SAAT SCROLL
   const targets = document.querySelectorAll(
@@ -148,7 +181,7 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // 2. PARALLAX HALUS
+  // 2. PARALLAX HALUS & SCROLL UI
   let ticking = false;
   const parallaxItems = document.querySelectorAll("#penulis .quarto-figure-right, main.content figure");
 
@@ -156,13 +189,14 @@ document.addEventListener("DOMContentLoaded", () => {
     if (!ticking) {
       window.requestAnimationFrame(() => {
         const scrollY = window.scrollY;
+        updateScrollUI();
         document.body.style.setProperty("--parallax-bg", `${-(scrollY * 0.15)}px`);
 
         if (window.innerWidth >= 768) {
           parallaxItems.forEach((item) => {
             const rect = item.getBoundingClientRect();
             const centerOffset = rect.top + rect.height / 2 - window.innerHeight / 2;
-            const shift = Math.max(-18, Math.min(18, centerOffset * -0.05));
+            const shift = Math.max(-10, Math.min(10, centerOffset * -0.03));
             item.style.setProperty("--parallax-el", `${shift}px`);
           });
         }
