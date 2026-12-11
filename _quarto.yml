@@ -37,6 +37,7 @@ book:
     - chapters/P09.qmd
     - chapters/P10.qmd
     - chapters/P11.qmd
+    - chapters/P12.qmd
     - references/referensi.qmd
 
 bibliography:
