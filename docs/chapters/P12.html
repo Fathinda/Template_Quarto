@@ -8,7 +8,7 @@
 
 <meta name="description" content="Deskripsi singkat tentang buku">
 
-<title>9&nbsp; Masalah Uji Berganda – Quarto Template</title>
+<title>9&nbsp; Uji F dan One-Way ANOVA – Quarto Template</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -251,7 +251,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Alihkan bilah sisi" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/P12.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Masalah Uji Berganda</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="Jalur"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="../chapters/P12.html"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Uji F dan One-Way ANOVA</span></a></li></ol></nav>
         <a class="flex-grow-1" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Mencari" onclick="window.quartoOpenSearch();">
@@ -338,7 +338,7 @@ window.Quarto = {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="../chapters/P12.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Masalah Uji Berganda</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Uji F dan One-Way ANOVA</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -357,67 +357,54 @@ window.Quarto = {
     <h2 id="toc-title">Daftar Isi</h2>
    
   <ul>
-  <li><a href="#uji-f-membandingkan-dua-varians" id="toc-uji-f-membandingkan-dua-varians" class="nav-link active" data-scroll-target="#uji-f-membandingkan-dua-varians"><span class="header-section-number">10</span> Uji F: Membandingkan Dua Varians</a>
+  <li><a href="#masalah-uji-berganda" id="toc-masalah-uji-berganda" class="nav-link active" data-scroll-target="#masalah-uji-berganda"><span class="header-section-number">9.1</span> Masalah Uji Berganda</a></li>
+  <li><a href="#uji-f-membandingkan-dua-varians" id="toc-uji-f-membandingkan-dua-varians" class="nav-link" data-scroll-target="#uji-f-membandingkan-dua-varians"><span class="header-section-number">9.2</span> Uji F: Membandingkan Dua Varians</a>
   <ul class="collapse">
-  <li><a href="#distribusi-f" id="toc-distribusi-f" class="nav-link" data-scroll-target="#distribusi-f"><span class="header-section-number">10.1</span> Distribusi F</a></li>
-  <li><a href="#contoh-konsistensi-dua-mesin-pengisi" id="toc-contoh-konsistensi-dua-mesin-pengisi" class="nav-link" data-scroll-target="#contoh-konsistensi-dua-mesin-pengisi"><span class="header-section-number">10.2</span> Contoh: Konsistensi Dua Mesin Pengisi</a></li>
+  <li><a href="#distribusi-f" id="toc-distribusi-f" class="nav-link" data-scroll-target="#distribusi-f"><span class="header-section-number">9.2.1</span> Distribusi F</a></li>
+  <li><a href="#contoh-konsistensi-dua-mesin-pengisi" id="toc-contoh-konsistensi-dua-mesin-pengisi" class="nav-link" data-scroll-target="#contoh-konsistensi-dua-mesin-pengisi"><span class="header-section-number">9.2.2</span> Contoh: Konsistensi Dua Mesin Pengisi</a></li>
   </ul></li>
-  <li><a href="#logika-one-way-anova" id="toc-logika-one-way-anova" class="nav-link" data-scroll-target="#logika-one-way-anova"><span class="header-section-number">11</span> Logika One-Way ANOVA</a>
+  <li><a href="#logika-one-way-anova" id="toc-logika-one-way-anova" class="nav-link" data-scroll-target="#logika-one-way-anova"><span class="header-section-number">9.3</span> Logika One-Way ANOVA</a>
   <ul class="collapse">
-  <li><a href="#hipotesis" id="toc-hipotesis" class="nav-link" data-scroll-target="#hipotesis"><span class="header-section-number">11.1</span> Hipotesis</a></li>
-  <li><a href="#antarkelompok-vs-dalam-kelompok" id="toc-antarkelompok-vs-dalam-kelompok" class="nav-link" data-scroll-target="#antarkelompok-vs-dalam-kelompok"><span class="header-section-number">11.2</span> Antarkelompok vs Dalam Kelompok</a></li>
+  <li><a href="#hipotesis" id="toc-hipotesis" class="nav-link" data-scroll-target="#hipotesis"><span class="header-section-number">9.3.1</span> Hipotesis</a></li>
+  <li><a href="#antarkelompok-vs-dalam-kelompok" id="toc-antarkelompok-vs-dalam-kelompok" class="nav-link" data-scroll-target="#antarkelompok-vs-dalam-kelompok"><span class="header-section-number">9.3.2</span> Antarkelompok vs Dalam Kelompok</a></li>
   </ul></li>
-  <li><a href="#dekomposisi-variasi" id="toc-dekomposisi-variasi" class="nav-link" data-scroll-target="#dekomposisi-variasi"><span class="header-section-number">12</span> Dekomposisi Variasi</a>
+  <li><a href="#dekomposisi-variasi" id="toc-dekomposisi-variasi" class="nav-link" data-scroll-target="#dekomposisi-variasi"><span class="header-section-number">9.4</span> Dekomposisi Variasi</a>
   <ul class="collapse">
-  <li><a href="#rumus" id="toc-rumus" class="nav-link" data-scroll-target="#rumus"><span class="header-section-number">12.1</span> Rumus</a></li>
-  <li><a href="#perhitungan-manual-tiga-metode-belajar" id="toc-perhitungan-manual-tiga-metode-belajar" class="nav-link" data-scroll-target="#perhitungan-manual-tiga-metode-belajar"><span class="header-section-number">12.2</span> Perhitungan Manual: Tiga Metode Belajar</a></li>
+  <li><a href="#rumus" id="toc-rumus" class="nav-link" data-scroll-target="#rumus"><span class="header-section-number">9.4.1</span> Rumus</a></li>
+  <li><a href="#perhitungan-manual-tiga-metode-belajar" id="toc-perhitungan-manual-tiga-metode-belajar" class="nav-link" data-scroll-target="#perhitungan-manual-tiga-metode-belajar"><span class="header-section-number">9.4.2</span> Perhitungan Manual: Tiga Metode Belajar</a></li>
   </ul></li>
-  <li><a href="#tabel-anova" id="toc-tabel-anova" class="nav-link" data-scroll-target="#tabel-anova"><span class="header-section-number">13</span> Tabel ANOVA</a>
+  <li><a href="#tabel-anova" id="toc-tabel-anova" class="nav-link" data-scroll-target="#tabel-anova"><span class="header-section-number">9.5</span> Tabel ANOVA</a>
   <ul class="collapse">
-  <li><a href="#menyusun-tabel" id="toc-menyusun-tabel" class="nav-link" data-scroll-target="#menyusun-tabel"><span class="header-section-number">13.1</span> Menyusun Tabel</a></li>
-  <li><a href="#dengan-aov" id="toc-dengan-aov" class="nav-link" data-scroll-target="#dengan-aov"><span class="header-section-number">13.2</span> Dengan <code>aov()</code></a></li>
+  <li><a href="#menyusun-tabel" id="toc-menyusun-tabel" class="nav-link" data-scroll-target="#menyusun-tabel"><span class="header-section-number">9.5.1</span> Menyusun Tabel</a></li>
+  <li><a href="#dengan-aov" id="toc-dengan-aov" class="nav-link" data-scroll-target="#dengan-aov"><span class="header-section-number">9.5.2</span> Dengan <code>aov()</code></a></li>
   </ul></li>
-  <li><a href="#asumsi-dan-alternatif" id="toc-asumsi-dan-alternatif" class="nav-link" data-scroll-target="#asumsi-dan-alternatif"><span class="header-section-number">14</span> Asumsi dan Alternatif</a>
+  <li><a href="#asumsi-dan-alternatif" id="toc-asumsi-dan-alternatif" class="nav-link" data-scroll-target="#asumsi-dan-alternatif"><span class="header-section-number">9.6</span> Asumsi dan Alternatif</a>
   <ul class="collapse">
-  <li><a href="#welch-anova" id="toc-welch-anova" class="nav-link" data-scroll-target="#welch-anova"><span class="header-section-number">14.1</span> Welch ANOVA</a></li>
+  <li><a href="#welch-anova" id="toc-welch-anova" class="nav-link" data-scroll-target="#welch-anova"><span class="header-section-number">9.6.1</span> Welch ANOVA</a></li>
   </ul></li>
-  <li><a href="#besar-efek-dan-uji-lanjut" id="toc-besar-efek-dan-uji-lanjut" class="nav-link" data-scroll-target="#besar-efek-dan-uji-lanjut"><span class="header-section-number">15</span> Besar Efek dan Uji Lanjut</a>
+  <li><a href="#besar-efek-dan-uji-lanjut" id="toc-besar-efek-dan-uji-lanjut" class="nav-link" data-scroll-target="#besar-efek-dan-uji-lanjut"><span class="header-section-number">9.7</span> Besar Efek dan Uji Lanjut</a>
   <ul class="collapse">
-  <li><a href="#eta-squared-eta2" id="toc-eta-squared-eta2" class="nav-link" data-scroll-target="#eta-squared-eta2"><span class="header-section-number">15.1</span> Eta Squared (<span class="math inline">\(\eta^2\)</span>)</a></li>
-  <li><a href="#tukey-hsd-honestly-significant-difference" id="toc-tukey-hsd-honestly-significant-difference" class="nav-link" data-scroll-target="#tukey-hsd-honestly-significant-difference"><span class="header-section-number">15.2</span> Tukey HSD (<em>Honestly Significant Difference</em>)</a></li>
+  <li><a href="#eta-squared-eta2" id="toc-eta-squared-eta2" class="nav-link" data-scroll-target="#eta-squared-eta2"><span class="header-section-number">9.7.1</span> Eta Squared (<span class="math inline">\(\eta^2\)</span>)</a></li>
+  <li><a href="#tukey-hsd-honestly-significant-difference" id="toc-tukey-hsd-honestly-significant-difference" class="nav-link" data-scroll-target="#tukey-hsd-honestly-significant-difference"><span class="header-section-number">9.7.2</span> Tukey HSD (<em>Honestly Significant Difference</em>)</a></li>
   </ul></li>
-  <li><a href="#studi-kasus-komprehensif-pakan-anak-ayam-chickwts" id="toc-studi-kasus-komprehensif-pakan-anak-ayam-chickwts" class="nav-link" data-scroll-target="#studi-kasus-komprehensif-pakan-anak-ayam-chickwts"><span class="header-section-number">16</span> Studi Kasus Komprehensif: Pakan Anak Ayam (<code>chickwts</code>)</a>
+  <li><a href="#studi-kasus-komprehensif-pakan-anak-ayam-chickwts" id="toc-studi-kasus-komprehensif-pakan-anak-ayam-chickwts" class="nav-link" data-scroll-target="#studi-kasus-komprehensif-pakan-anak-ayam-chickwts"><span class="header-section-number">9.8</span> Studi Kasus Komprehensif: Pakan Anak Ayam (<code>chickwts</code>)</a>
   <ul class="collapse">
-  <li><a href="#langkah-1-eksplorasi" id="toc-langkah-1-eksplorasi" class="nav-link" data-scroll-target="#langkah-1-eksplorasi"><span class="header-section-number">16.1</span> Langkah 1: Eksplorasi</a></li>
-  <li><a href="#langkah-2-hipotesis-dan-anova" id="toc-langkah-2-hipotesis-dan-anova" class="nav-link" data-scroll-target="#langkah-2-hipotesis-dan-anova"><span class="header-section-number">16.2</span> Langkah 2: Hipotesis dan ANOVA</a></li>
-  <li><a href="#langkah-3-asumsi" id="toc-langkah-3-asumsi" class="nav-link" data-scroll-target="#langkah-3-asumsi"><span class="header-section-number">16.3</span> Langkah 3: Asumsi</a></li>
-  <li><a href="#langkah-4-tukey-hsd" id="toc-langkah-4-tukey-hsd" class="nav-link" data-scroll-target="#langkah-4-tukey-hsd"><span class="header-section-number">16.4</span> Langkah 4: Tukey HSD</a></li>
-  <li><a href="#pertanyaan-diskusi-dan-jawaban" id="toc-pertanyaan-diskusi-dan-jawaban" class="nav-link" data-scroll-target="#pertanyaan-diskusi-dan-jawaban"><span class="header-section-number">16.5</span> Pertanyaan Diskusi dan Jawaban</a></li>
+  <li><a href="#langkah-1-eksplorasi" id="toc-langkah-1-eksplorasi" class="nav-link" data-scroll-target="#langkah-1-eksplorasi"><span class="header-section-number">9.8.1</span> Langkah 1: Eksplorasi</a></li>
+  <li><a href="#langkah-2-hipotesis-dan-anova" id="toc-langkah-2-hipotesis-dan-anova" class="nav-link" data-scroll-target="#langkah-2-hipotesis-dan-anova"><span class="header-section-number">9.8.2</span> Langkah 2: Hipotesis dan ANOVA</a></li>
+  <li><a href="#langkah-3-asumsi" id="toc-langkah-3-asumsi" class="nav-link" data-scroll-target="#langkah-3-asumsi"><span class="header-section-number">9.8.3</span> Langkah 3: Asumsi</a></li>
+  <li><a href="#langkah-4-tukey-hsd" id="toc-langkah-4-tukey-hsd" class="nav-link" data-scroll-target="#langkah-4-tukey-hsd"><span class="header-section-number">9.8.4</span> Langkah 4: Tukey HSD</a></li>
+  <li><a href="#pertanyaan-diskusi-dan-jawaban" id="toc-pertanyaan-diskusi-dan-jawaban" class="nav-link" data-scroll-target="#pertanyaan-diskusi-dan-jawaban"><span class="header-section-number">9.8.5</span> Pertanyaan Diskusi dan Jawaban</a></li>
   </ul></li>
-  <li><a href="#latihan-mandiri" id="toc-latihan-mandiri" class="nav-link" data-scroll-target="#latihan-mandiri"><span class="header-section-number">17</span> Latihan Mandiri</a>
+  <li><a href="#latihan-mandiri" id="toc-latihan-mandiri" class="nav-link" data-scroll-target="#latihan-mandiri"><span class="header-section-number">9.9</span> Latihan Mandiri</a>
   <ul class="collapse">
-  <li><a href="#latihan-utama-plantgrowth" id="toc-latihan-utama-plantgrowth" class="nav-link" data-scroll-target="#latihan-utama-plantgrowth"><span class="header-section-number">17.1</span> Latihan Utama: <code>PlantGrowth</code></a>
-  <ul class="collapse">
-  <li><a href="#tugas-1-ringkasan-dan-visualisasi-per-kelompok" id="toc-tugas-1-ringkasan-dan-visualisasi-per-kelompok" class="nav-link" data-scroll-target="#tugas-1-ringkasan-dan-visualisasi-per-kelompok"><span class="header-section-number">17.1.1</span> Tugas 1: Ringkasan dan visualisasi per kelompok</a></li>
-  <li><a href="#tugas-2-hitung-ssb-ssw-sst-dan-f-secara-manual" id="toc-tugas-2-hitung-ssb-ssw-sst-dan-f-secara-manual" class="nav-link" data-scroll-target="#tugas-2-hitung-ssb-ssw-sst-dan-f-secara-manual"><span class="header-section-number">17.1.2</span> Tugas 2: Hitung SSB, SSW, SST, dan F secara manual</a></li>
-  <li><a href="#tugas-3-periksa-dengan-aov-dan-periksa-asumsi" id="toc-tugas-3-periksa-dengan-aov-dan-periksa-asumsi" class="nav-link" data-scroll-target="#tugas-3-periksa-dengan-aov-dan-periksa-asumsi"><span class="header-section-number">17.1.3</span> Tugas 3: Periksa dengan <code>aov()</code> dan periksa asumsi</a></li>
-  <li><a href="#tugas-4-uji-lanjut-tukey-hsd" id="toc-tugas-4-uji-lanjut-tukey-hsd" class="nav-link" data-scroll-target="#tugas-4-uji-lanjut-tukey-hsd"><span class="header-section-number">17.1.4</span> Tugas 4: Uji lanjut Tukey HSD</a></li>
-  <li><a href="#tugas-5-tuliskan-kesimpulan" id="toc-tugas-5-tuliskan-kesimpulan" class="nav-link" data-scroll-target="#tugas-5-tuliskan-kesimpulan"><span class="header-section-number">17.1.5</span> Tugas 5: Tuliskan kesimpulan</a></li>
-  <li><a href="#tugas-6-tantangan-insectsprays-dan-pelanggaran-asumsi" id="toc-tugas-6-tantangan-insectsprays-dan-pelanggaran-asumsi" class="nav-link" data-scroll-target="#tugas-6-tantangan-insectsprays-dan-pelanggaran-asumsi"><span class="header-section-number">17.1.6</span> Tugas 6 (Tantangan): <code>InsectSprays</code> dan pelanggaran asumsi</a></li>
+  <li><a href="#latihan-utama-plantgrowth" id="toc-latihan-utama-plantgrowth" class="nav-link" data-scroll-target="#latihan-utama-plantgrowth"><span class="header-section-number">9.9.1</span> Latihan Utama: <code>PlantGrowth</code></a></li>
+  <li><a href="#latihan-tambahan-self-check" id="toc-latihan-tambahan-self-check" class="nav-link" data-scroll-target="#latihan-tambahan-self-check"><span class="header-section-number">9.9.2</span> Latihan Tambahan (Self-Check)</a></li>
   </ul></li>
-  <li><a href="#latihan-tambahan-self-check" id="toc-latihan-tambahan-self-check" class="nav-link" data-scroll-target="#latihan-tambahan-self-check"><span class="header-section-number">17.2</span> Latihan Tambahan (Self-Check)</a>
-  <ul class="collapse">
-  <li><a href="#soal-a-melengkapi-tabel-anova" id="toc-soal-a-melengkapi-tabel-anova" class="nav-link" data-scroll-target="#soal-a-melengkapi-tabel-anova"><span class="header-section-number">17.2.1</span> Soal A: Melengkapi Tabel ANOVA</a></li>
-  <li><a href="#soal-b-penulisan-hipotesis-alternatif-anova" id="toc-soal-b-penulisan-hipotesis-alternatif-anova" class="nav-link" data-scroll-target="#soal-b-penulisan-hipotesis-alternatif-anova"><span class="header-section-number">17.2.2</span> Soal B: Penulisan Hipotesis Alternatif ANOVA</a></li>
-  <li><a href="#soal-c-uji-kesamaan-dua-varians" id="toc-soal-c-uji-kesamaan-dua-varians" class="nav-link" data-scroll-target="#soal-c-uji-kesamaan-dua-varians"><span class="header-section-number">17.2.3</span> Soal C: Uji Kesamaan Dua Varians</a></li>
-  <li><a href="#soal-d-evaluasi-uji-lanjut-tanpa-anova-signifikan" id="toc-soal-d-evaluasi-uji-lanjut-tanpa-anova-signifikan" class="nav-link" data-scroll-target="#soal-d-evaluasi-uji-lanjut-tanpa-anova-signifikan"><span class="header-section-number">17.2.4</span> Soal D: Evaluasi Uji Lanjut Tanpa ANOVA Signifikan</a></li>
-  </ul></li>
-  </ul></li>
-  <li><a href="#kesalahan-umum-dalam-uji-f-dan-anova" id="toc-kesalahan-umum-dalam-uji-f-dan-anova" class="nav-link" data-scroll-target="#kesalahan-umum-dalam-uji-f-dan-anova"><span class="header-section-number">18</span> Kesalahan Umum dalam Uji F dan ANOVA</a></li>
-  <li><a href="#cheat-sheet-fungsi-r-yang-digunakan" id="toc-cheat-sheet-fungsi-r-yang-digunakan" class="nav-link" data-scroll-target="#cheat-sheet-fungsi-r-yang-digunakan"><span class="header-section-number">19</span> Cheat Sheet: Fungsi R yang Digunakan</a></li>
-  <li><a href="#glosarium-istilah" id="toc-glosarium-istilah" class="nav-link" data-scroll-target="#glosarium-istilah"><span class="header-section-number">20</span> Glosarium Istilah</a></li>
-  <li><a href="#rangkuman-dan-kesimpulan" id="toc-rangkuman-dan-kesimpulan" class="nav-link" data-scroll-target="#rangkuman-dan-kesimpulan"><span class="header-section-number">21</span> Rangkuman dan Kesimpulan</a></li>
-  <li><a href="#referensi-pendukung" id="toc-referensi-pendukung" class="nav-link" data-scroll-target="#referensi-pendukung"><span class="header-section-number">22</span> Referensi Pendukung</a></li>
+  <li><a href="#kesalahan-umum-dalam-uji-f-dan-anova" id="toc-kesalahan-umum-dalam-uji-f-dan-anova" class="nav-link" data-scroll-target="#kesalahan-umum-dalam-uji-f-dan-anova"><span class="header-section-number">9.10</span> Kesalahan Umum dalam Uji F dan ANOVA</a></li>
+  <li><a href="#cheat-sheet-fungsi-r-yang-digunakan" id="toc-cheat-sheet-fungsi-r-yang-digunakan" class="nav-link" data-scroll-target="#cheat-sheet-fungsi-r-yang-digunakan"><span class="header-section-number">9.11</span> Cheat Sheet: Fungsi R yang Digunakan</a></li>
+  <li><a href="#glosarium-istilah" id="toc-glosarium-istilah" class="nav-link" data-scroll-target="#glosarium-istilah"><span class="header-section-number">9.12</span> Glosarium Istilah</a></li>
+  <li><a href="#rangkuman-dan-kesimpulan" id="toc-rangkuman-dan-kesimpulan" class="nav-link" data-scroll-target="#rangkuman-dan-kesimpulan"><span class="header-section-number">9.13</span> Rangkuman dan Kesimpulan</a></li>
+  <li><a href="#referensi-pendukung" id="toc-referensi-pendukung" class="nav-link" data-scroll-target="#referensi-pendukung"><span class="header-section-number">9.14</span> Referensi Pendukung</a></li>
   </ul>
 </nav>
     </div>
@@ -426,7 +413,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Masalah Uji Berganda</span></h1>
+<h1 class="title"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Uji F dan One-Way ANOVA</span></h1>
 </div>
 
 
@@ -443,6 +430,10 @@ window.Quarto = {
 </header>
 
 
+<p>Pada Pertemuan 7 kita melihat bahwa berat anak ayam (<code>chickwts</code>) tampak berbeda-beda menurut enam jenis pakan. Bagaimana mengujinya secara formal? Uji <span class="math inline">\(t\)</span> hanya membandingkan dua kelompok. Membandingkan enam kelompok berpasangan-pasangan membutuhkan <span class="math inline">\(\binom{6}{2} = 15\)</span> uji <span class="math inline">\(t\)</span> — dan dari Pertemuan 10 kita tahu bahwa <span class="math inline">\(15\)</span> uji dengan <span class="math inline">\(\alpha = 0{,}05\)</span> membuat peluang setidaknya satu kesalahan Tipe I melonjak ke sekitar <span class="math inline">\(54\%\)</span>.</p>
+<p><em>Analysis of Variance</em> (<strong>ANOVA</strong>) menyelesaikan masalah ini dengan satu uji: apakah setidaknya satu <em>mean</em> kelompok berbeda dari yang lain? Uniknya, ANOVA menjawab pertanyaan tentang <em>mean</em> dengan cara membandingkan varians melalui statistik <span class="math inline">\(F\)</span>. Karena itu, bab ini dimulai dengan <strong>uji <span class="math inline">\(F\)</span></strong> untuk membandingkan dua varians, lalu berlanjut ke <strong>One-Way ANOVA</strong> dan uji lanjut (<em>post-hoc</em>) <strong>Tukey HSD</strong>.</p>
+<section id="masalah-uji-berganda" class="level2" data-number="9.1">
+<h2 data-number="9.1" class="anchored" data-anchor-id="masalah-uji-berganda"><span class="header-section-number">9.1</span> Masalah Uji Berganda</h2>
 <p>Jika kita membandingkan <span class="math inline">\(k\)</span> kelompok dengan uji <span class="math inline">\(t\)</span> berpasangan-pasangan, banyaknya uji adalah <span class="math inline">\(\binom{k}{2}\)</span>, dan peluang setidaknya satu <em>false positive</em> (jika semua <em>mean</em> sebenarnya sama) mendekati <span class="math inline">\(1 - (1 - \alpha)^{\binom{k}{2}}\)</span>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>k <span class="ot">&lt;-</span> <span class="dv">2</span><span class="sc">:</span><span class="dv">8</span></span>
@@ -517,12 +508,14 @@ window.Quarto = {
        0.353        0.051 </code></pre>
 </div>
 </div>
-<p>Pendekatan <span class="math inline">\(15\)</span> uji <span class="math inline">\(t\)</span> “menemukan” perbedaan palsu jauh lebih sering dari <span class="math inline">\(5\%\)</span>, sedangkan ANOVA menjaga kesalahan Tipe I di sekitar <span class="math inline">\(5\%\)</span>.</p>
+<p>Pendekatan <span class="math inline">\(15\)</span> uji <span class="math inline">\(t\)</span> “menemukan” perbedaan palsu jauh lebih sering dari <span class="math inline">\(5\%\)</span> (sekitar <span class="math inline">\(53\%\)</span>, sesuai rumus <span class="math inline">\(1 - 0{,}95^{15} = 0{,}537\)</span>), sedangkan satu kali uji ANOVA menjaga peluang kesalahan Tipe I keseluruhan tetap di sekitar <span class="math inline">\(\alpha = 5\%\)</span>. Inilah alasan utama mengapa perbandingan tiga kelompok atau lebih tidak boleh langsung dipecah menjadi banyak uji <span class="math inline">\(t\)</span> tanpa koreksi.</p>
 <hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
-<section id="uji-f-membandingkan-dua-varians" class="level1" data-number="10">
-<h1 data-number="10"><span class="header-section-number">10</span> Uji F: Membandingkan Dua Varians</h1>
-<section id="distribusi-f" class="level2" data-number="10.1">
-<h2 data-number="10.1" class="anchored" data-anchor-id="distribusi-f"><span class="header-section-number">10.1</span> Distribusi F</h2>
+</section>
+<section id="uji-f-membandingkan-dua-varians" class="level2" data-number="9.2">
+<h2 data-number="9.2" class="anchored" data-anchor-id="uji-f-membandingkan-dua-varians"><span class="header-section-number">9.2</span> Uji F: Membandingkan Dua Varians</h2>
+<p>Sebelum masuk ke analisis varians untuk beberapa kelompok sekaligus, kita perlu memahami bagaimana cara membandingkan dua varians menggunakan uji <span class="math inline">\(F\)</span>. Bagian ini membahas bentuk dasar distribusi <span class="math inline">\(F\)</span> beserta penerapan praktisnya dalam menguji konsistensi dua proses.</p>
+<section id="distribusi-f" class="level3" data-number="9.2.1">
+<h3 data-number="9.2.1" class="anchored" data-anchor-id="distribusi-f"><span class="header-section-number">9.2.1</span> Distribusi F</h3>
 <p>Jika dua sampel independen berasal dari populasi normal dengan varians sama, maka rasio varians sampelnya mengikuti distribusi <span class="math inline">\(F\)</span> dengan dua derajat bebas:</p>
 <p><span class="math display">\[F = \frac{s_1^2}{s_2^2} \sim F(df_1 = n_1 - 1,\ df_2 = n_2 - 1)\]</span></p>
 <p>Sifat distribusi <span class="math inline">\(F\)</span>: nilainya selalu positif, menjulur kanan, dan berpusat di sekitar <span class="math inline">\(1\)</span> (rasio varians yang sama).</p>
@@ -542,8 +535,8 @@ window.Quarto = {
 </div>
 </div>
 </section>
-<section id="contoh-konsistensi-dua-mesin-pengisi" class="level2" data-number="10.2">
-<h2 data-number="10.2" class="anchored" data-anchor-id="contoh-konsistensi-dua-mesin-pengisi"><span class="header-section-number">10.2</span> Contoh: Konsistensi Dua Mesin Pengisi</h2>
+<section id="contoh-konsistensi-dua-mesin-pengisi" class="level3" data-number="9.2.2">
+<h3 data-number="9.2.2" class="anchored" data-anchor-id="contoh-konsistensi-dua-mesin-pengisi"><span class="header-section-number">9.2.2</span> Contoh: Konsistensi Dua Mesin Pengisi</h3>
 <p>Sebuah pabrik membandingkan konsistensi (bukan rata-rata) dua mesin pengisi kopi. Mesin yang lebih konsisten (varians kecil) lebih disukai.</p>
 <p><span class="math display">\[H_0: \sigma_A^2 = \sigma_B^2 \quad \text{vs} \quad H_1: \sigma_A^2 \ne \sigma_B^2, \qquad \alpha = 0{,}05\]</span></p>
 <div class="cell">
@@ -584,23 +577,24 @@ ratio of variances
           2.781645 </code></pre>
 </div>
 </div>
-<p><strong>Kesimpulan:</strong> Varians mesin A sekitar <span class="math inline">\(2{,}8\)</span> kali varians mesin B (<span class="math inline">\(p = 0{,}048\)</span>). Pada taraf <span class="math inline">\(5\%\)</span>, konsistensi kedua mesin berbeda secara signifikan; mesin B lebih konsisten.</p>
+<p><strong>Interpretasi &amp; Kesimpulan:</strong> Statistik uji <span class="math inline">\(F = s_A^2 / s_B^2 = 38{,}01 / 13{,}56 = 2{,}803\)</span> dengan derajat bebas <span class="math inline">\(df_1 = 21 - 1 = 20\)</span> dan <span class="math inline">\(df_2 = 16 - 1 = 15\)</span>. Karena hipotesis alternatifnya dua arah (<span class="math inline">\(\sigma_A^2 \ne \sigma_B^2\)</span>), <em>p-value</em> dihitung dari dua kali luas ekor distribusi <span class="math inline">\(F\)</span>, menghasilkan <span class="math inline">\(p = 0{,}048 &lt; 0{,}05\)</span> (dan <span class="math inline">\(F_{\text{hitung}} = 2{,}803 &gt; F_{\text{kritis atas}} = 2{,}756\)</span>). Pada taraf <span class="math inline">\(5\%\)</span>, <span class="math inline">\(H_0\)</span> ditolak: konsistensi kedua mesin berbeda secara signifikan, dan mesin B lebih konsisten karena variansnya jauh lebih kecil.</p>
 <blockquote class="blockquote">
 <p><strong>Peringatan:</strong> Uji <span class="math inline">\(F\)</span> untuk dua varians sangat peka terhadap penyimpangan normalitas. Untuk memilih antara uji <span class="math inline">\(t\)</span> <em>pooled</em> dan Welch, jangan mengandalkan uji <span class="math inline">\(F\)</span> — cukup gunakan Welch (Pertemuan 11). Peran terpenting distribusi <span class="math inline">\(F\)</span> justru ada di ANOVA.</p>
 </blockquote>
 <hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
 </section>
 </section>
-<section id="logika-one-way-anova" class="level1" data-number="11">
-<h1 data-number="11"><span class="header-section-number">11</span> Logika One-Way ANOVA</h1>
-<section id="hipotesis" class="level2" data-number="11.1">
-<h2 data-number="11.1" class="anchored" data-anchor-id="hipotesis"><span class="header-section-number">11.1</span> Hipotesis</h2>
+<section id="logika-one-way-anova" class="level2" data-number="9.3">
+<h2 data-number="9.3" class="anchored" data-anchor-id="logika-one-way-anova"><span class="header-section-number">9.3</span> Logika One-Way ANOVA</h2>
+<p>One-Way ANOVA digunakan untuk menguji apakah rata-rata dari tiga kelompok atau lebih berbeda secara signifikan berdasarkan satu faktor pengelompok. Subbab berikut menjelaskan perumusan hipotesis nol dan alternatifnya serta intuisi di balik perbandingan variasi antarkelompok dan dalam kelompok.</p>
+<section id="hipotesis" class="level3" data-number="9.3.1">
+<h3 data-number="9.3.1" class="anchored" data-anchor-id="hipotesis"><span class="header-section-number">9.3.1</span> Hipotesis</h3>
 <p>Untuk <span class="math inline">\(k\)</span> kelompok (satu faktor dengan <span class="math inline">\(k\)</span> taraf):</p>
 <p><span class="math display">\[H_0: \mu_1 = \mu_2 = \cdots = \mu_k\]</span> <span class="math display">\[H_1: \text{setidaknya satu } \mu_j \text{ berbeda}\]</span></p>
 <p><span class="math inline">\(H_1\)</span> bukan “semua <em>mean</em> berbeda”. Menolak <span class="math inline">\(H_0\)</span> hanya berarti ada perbedaan di suatu tempat; uji lanjut (<em>post-hoc</em>) diperlukan untuk menunjukkan di mana.</p>
 </section>
-<section id="antarkelompok-vs-dalam-kelompok" class="level2" data-number="11.2">
-<h2 data-number="11.2" class="anchored" data-anchor-id="antarkelompok-vs-dalam-kelompok"><span class="header-section-number">11.2</span> Antarkelompok vs Dalam Kelompok</h2>
+<section id="antarkelompok-vs-dalam-kelompok" class="level3" data-number="9.3.2">
+<h3 data-number="9.3.2" class="anchored" data-anchor-id="antarkelompok-vs-dalam-kelompok"><span class="header-section-number">9.3.2</span> Antarkelompok vs Dalam Kelompok</h3>
 <p>Perhatikan dua skenario dengan <em>mean</em> kelompok yang sama persis:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb11-1"><a href="#cb11-1" aria-hidden="true" tabindex="-1"></a><span class="fu">set.seed</span>(<span class="dv">1203</span>)</span>
@@ -652,10 +646,11 @@ Pr(&gt;F)  0          0.0152    </code></pre>
 <hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
 </section>
 </section>
-<section id="dekomposisi-variasi" class="level1" data-number="12">
-<h1 data-number="12"><span class="header-section-number">12</span> Dekomposisi Variasi</h1>
-<section id="rumus" class="level2" data-number="12.1">
-<h2 data-number="12.1" class="anchored" data-anchor-id="rumus"><span class="header-section-number">12.1</span> Rumus</h2>
+<section id="dekomposisi-variasi" class="level2" data-number="9.4">
+<h2 data-number="9.4" class="anchored" data-anchor-id="dekomposisi-variasi"><span class="header-section-number">9.4</span> Dekomposisi Variasi</h2>
+<p>Inti dari perhitungan ANOVA adalah memecah variasi total data menjadi dua sumber utama: variasi yang berasal dari perbedaan antar-rata-rata kelompok dan variasi acak di dalam masing-masing kelompok. Berikut adalah rumus komponen variasi beserta ilustrasi perhitungan manualnya.</p>
+<section id="rumus" class="level3" data-number="9.4.1">
+<h3 data-number="9.4.1" class="anchored" data-anchor-id="rumus"><span class="header-section-number">9.4.1</span> Rumus</h3>
 <p>Notasi: <span class="math inline">\(k\)</span> kelompok, <span class="math inline">\(n_j\)</span> observasi di kelompok <span class="math inline">\(j\)</span>, <span class="math inline">\(N = \sum n_j\)</span>; <span class="math inline">\(\bar{y}_j =\)</span> <em>mean</em> kelompok <span class="math inline">\(j\)</span>, <span class="math inline">\(\bar{y} =\)</span> <em>mean</em> keseluruhan (<em>grand mean</em>).</p>
 <table class="caption-top table">
 <colgroup>
@@ -695,8 +690,8 @@ Pr(&gt;F)  0          0.0152    </code></pre>
 </table>
 <p><span class="math display">\[SST = SSB + SSW, \qquad df_T = df_B + df_W\]</span></p>
 </section>
-<section id="perhitungan-manual-tiga-metode-belajar" class="level2" data-number="12.2">
-<h2 data-number="12.2" class="anchored" data-anchor-id="perhitungan-manual-tiga-metode-belajar"><span class="header-section-number">12.2</span> Perhitungan Manual: Tiga Metode Belajar</h2>
+<section id="perhitungan-manual-tiga-metode-belajar" class="level3" data-number="9.4.2">
+<h3 data-number="9.4.2" class="anchored" data-anchor-id="perhitungan-manual-tiga-metode-belajar"><span class="header-section-number">9.4.2</span> Perhitungan Manual: Tiga Metode Belajar</h3>
 <p>Lima belas mahasiswa diacak ke tiga metode belajar (masing-masing <span class="math inline">\(5\)</span> orang), lalu mengikuti tes yang sama.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb14-1"><a href="#cb14-1" aria-hidden="true" tabindex="-1"></a>metode <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(</span>
@@ -786,10 +781,12 @@ $Proyek
 <hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
 </section>
 </section>
-<section id="tabel-anova" class="level1" data-number="13">
-<h1 data-number="13"><span class="header-section-number">13</span> Tabel ANOVA</h1>
-<section id="menyusun-tabel" class="level2" data-number="13.1">
-<h2 data-number="13.1" class="anchored" data-anchor-id="menyusun-tabel"><span class="header-section-number">13.1</span> Menyusun Tabel</h2>
+<section id="tabel-anova" class="level2" data-number="9.5">
+<h2 data-number="9.5" class="anchored" data-anchor-id="tabel-anova"><span class="header-section-number">9.5</span> Tabel ANOVA</h2>
+<p>Hasil dekomposisi variasi (<em>sum of squares</em>) beserta derajat bebasnya dirangkum ke dalam sebuah tabel standar untuk memperoleh nilai <em>Mean Square</em> (<span class="math inline">\(MS\)</span>), statistik uji <span class="math inline">\(F\)</span>, dan <em>p-value</em>. Kita dapat menyusunnya baik secara manual maupun langsung menggunakan fungsi bawaan R.</p>
+<section id="menyusun-tabel" class="level3" data-number="9.5.1">
+<h3 data-number="9.5.1" class="anchored" data-anchor-id="menyusun-tabel"><span class="header-section-number">9.5.1</span> Menyusun Tabel</h3>
+<p>Struktur baku tabel One-Way ANOVA menghubungkan jumlah kuadrat (<span class="math inline">\(SS\)</span>) dan derajat bebas (<span class="math inline">\(df\)</span>) menjadi rasio varians <span class="math inline">\(F\)</span> sebagaimana dirinci pada tabel berikut:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 16%">
@@ -901,8 +898,9 @@ $Proyek
 </div>
 </div>
 </section>
-<section id="dengan-aov" class="level2" data-number="13.2">
-<h2 data-number="13.2" class="anchored" data-anchor-id="dengan-aov"><span class="header-section-number">13.2</span> Dengan <code>aov()</code></h2>
+<section id="dengan-aov" class="level3" data-number="9.5.2">
+<h3 data-number="9.5.2" class="anchored" data-anchor-id="dengan-aov"><span class="header-section-number">9.5.2</span> Dengan <code>aov()</code></h3>
+<p>Di R, perhitungan tabel ANOVA dapat dilakukan secara langsung menggunakan fungsi <code>aov()</code> diikuti <code>summary()</code>, lalu divisualisasikan pada kurva distribusi <span class="math inline">\(F\)</span> untuk membandingkan posisi <span class="math inline">\(F\)</span> hitung terhadap titik kritisnya.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb22-1"><a href="#cb22-1" aria-hidden="true" tabindex="-1"></a>model_metode <span class="ot">&lt;-</span> <span class="fu">aov</span>(skor <span class="sc">~</span> metode, <span class="at">data =</span> metode)</span>
 <span id="cb22-2"><a href="#cb22-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_metode)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
@@ -927,7 +925,7 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
 </div>
-<p>Hasilnya identik dengan perhitungan manual. <span class="math inline">\(F = 17{,}16\)</span> jauh melebihi <span class="math inline">\(F\)</span> kritis <span class="math inline">\(3{,}89\)</span>, dan <span class="math inline">\(\text{p-value} = 3{,}02 \times 10^{-4}\)</span>, sehingga <strong><span class="math inline">\(H_0\)</span> ditolak</strong>: setidaknya satu metode belajar menghasilkan rata-rata skor yang berbeda.</p>
+<p>Hasil fungsi <code>aov()</code> identik dengan perhitungan manual: dari dekomposisi <span class="math inline">\(SST = 540\)</span> menjadi <span class="math inline">\(SSB = 400\)</span> (<span class="math inline">\(df_B = 2 \Rightarrow MSB = 200\)</span>) dan <span class="math inline">\(SSW = 140\)</span> (<span class="math inline">\(df_W = 12 \Rightarrow MSW = 11{,}67\)</span>), diperoleh <span class="math inline">\(F = MSB / MSW = 17{,}14\)</span> (<span class="math inline">\(\approx 17{,}16\)</span> setelah pembulatan). Nilai <span class="math inline">\(F\)</span> hitung ini jauh melampaui titik kritis <span class="math inline">\(F_{0{,}05;(2,12)} = 3{,}89\)</span> dengan <span class="math inline">\(\text{p-value} = 3{,}02 \times 10^{-4} &lt; 0{,}05\)</span>, sehingga <strong><span class="math inline">\(H_0\)</span> ditolak</strong>: terdapat perbedaan rata-rata skor yang signifikan pada setidaknya satu metode belajar.</p>
 <blockquote class="blockquote">
 <p><strong>Hubungan dengan uji <span class="math inline">\(t\)</span>:</strong> Untuk dua kelompok, One-Way ANOVA setara dengan uji <span class="math inline">\(t\)</span> <em>pooled</em> dua arah: <span class="math inline">\(F = t^2\)</span> dan <em>p-value</em>-nya sama persis.</p>
 </blockquote>
@@ -943,8 +941,9 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
 </section>
 </section>
-<section id="asumsi-dan-alternatif" class="level1" data-number="14">
-<h1 data-number="14"><span class="header-section-number">14</span> Asumsi dan Alternatif</h1>
+<section id="asumsi-dan-alternatif" class="level2" data-number="9.6">
+<h2 data-number="9.6" class="anchored" data-anchor-id="asumsi-dan-alternatif"><span class="header-section-number">9.6</span> Asumsi dan Alternatif</h2>
+<p>Agar inferensi statistik dari One-Way ANOVA klasik valid, terdapat tiga asumsi utama yang perlu dipenuhi oleh data dan model. Tabel berikut merangkum setiap asumsi, cara memeriksanya secara visual maupun formal, serta langkah alternatif jika terjadi pelanggaran.</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 33%">
@@ -1010,8 +1009,8 @@ Bartlett's K-squared = 0.12404, df = 2, p-value = 0.9399</code></pre>
 </div>
 </div>
 <p>Titik QQ-plot mengikuti garis, sebaran residual tiap kelompok serupa, dan rasio SD di bawah <span class="math inline">\(2\)</span> — asumsi terpenuhi secara wajar.</p>
-<section id="welch-anova" class="level2" data-number="14.1">
-<h2 data-number="14.1" class="anchored" data-anchor-id="welch-anova"><span class="header-section-number">14.1</span> Welch ANOVA</h2>
+<section id="welch-anova" class="level3" data-number="9.6.1">
+<h3 data-number="9.6.1" class="anchored" data-anchor-id="welch-anova"><span class="header-section-number">9.6.1</span> Welch ANOVA</h3>
 <p>Seperti uji <span class="math inline">\(t\)</span> Welch, Welch ANOVA tidak mengasumsikan varians sama:</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb32"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb32-1"><a href="#cb32-1" aria-hidden="true" tabindex="-1"></a><span class="fu">oneway.test</span>(skor <span class="sc">~</span> metode, <span class="at">data =</span> metode) <span class="co"># Welch (var.equal = FALSE)</span></span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1034,10 +1033,12 @@ F = 17.162, num df = 2, denom df = 12, p-value = 0.0003022</code></pre>
 <hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
 </section>
 </section>
-<section id="besar-efek-dan-uji-lanjut" class="level1" data-number="15">
-<h1 data-number="15"><span class="header-section-number">15</span> Besar Efek dan Uji Lanjut</h1>
-<section id="eta-squared-eta2" class="level2" data-number="15.1">
-<h2 data-number="15.1" class="anchored" data-anchor-id="eta-squared-eta2"><span class="header-section-number">15.1</span> Eta Squared (<span class="math inline">\(\eta^2\)</span>)</h2>
+<section id="besar-efek-dan-uji-lanjut" class="level2" data-number="9.7">
+<h2 data-number="9.7" class="anchored" data-anchor-id="besar-efek-dan-uji-lanjut"><span class="header-section-number">9.7</span> Besar Efek dan Uji Lanjut</h2>
+<p>Nilai <em>p-value</em> yang kecil pada uji ANOVA hanya menunjukkan bahwa perbedaan antarkelompok signifikan secara statistik, belum menggambarkan seberapa besar pengaruh faktor tersebut maupun pasangan mana saja yang berbeda. Oleh karena itu, analisis dilengkapi dengan ukuran besar efek (<span class="math inline">\(\eta^2\)</span>) dan uji lanjut (<em>post-hoc</em>).</p>
+<section id="eta-squared-eta2" class="level3" data-number="9.7.1">
+<h3 data-number="9.7.1" class="anchored" data-anchor-id="eta-squared-eta2"><span class="header-section-number">9.7.1</span> Eta Squared (<span class="math inline">\(\eta^2\)</span>)</h3>
+<p>Besar efek pada One-Way ANOVA diukur menggunakan <em>Eta Squared</em> (<span class="math inline">\(\eta^2\)</span>), yang dihitung sebagai rasio antara jumlah kuadrat antarkelompok dan jumlah kuadrat total:</p>
 <p><span class="math display">\[\eta^2 = \frac{SSB}{SST}\]</span></p>
 <p><span class="math inline">\(\eta^2\)</span> adalah proporsi variasi total yang dijelaskan oleh perbedaan kelompok. Pedoman kasar: sekitar <span class="math inline">\(0{,}01\)</span> kecil, <span class="math inline">\(0{,}06\)</span> sedang, <span class="math inline">\(0{,}14\)</span> atau lebih besar.</p>
 <div class="cell">
@@ -1046,10 +1047,10 @@ F = 17.162, num df = 2, denom df = 12, p-value = 0.0003022</code></pre>
 <pre><code>[1] 0.741</code></pre>
 </div>
 </div>
-<p>Sekitar <span class="math inline">\(74\%\)</span> variasi skor tes dijelaskan oleh metode belajar.</p>
+<p>Nilai <span class="math inline">\(\eta^2 = SSB / SST = 400 / 540 = 0{,}741\)</span> menunjukkan bahwa sekitar <strong><span class="math inline">\(74{,}1\%\)</span></strong> variasi total skor tes mahasiswa dapat dijelaskan oleh perbedaan metode belajar, sedangkan sisanya (<span class="math inline">\(25{,}9\%\)</span>) berasal dari variasi individu di dalam kelompok. Karena <span class="math inline">\(\eta^2 &gt; 0{,}14\)</span>, pengaruh metode belajar tergolong <strong>efek besar</strong>.</p>
 </section>
-<section id="tukey-hsd-honestly-significant-difference" class="level2" data-number="15.2">
-<h2 data-number="15.2" class="anchored" data-anchor-id="tukey-hsd-honestly-significant-difference"><span class="header-section-number">15.2</span> Tukey HSD (<em>Honestly Significant Difference</em>)</h2>
+<section id="tukey-hsd-honestly-significant-difference" class="level3" data-number="9.7.2">
+<h3 data-number="9.7.2" class="anchored" data-anchor-id="tukey-hsd-honestly-significant-difference"><span class="header-section-number">9.7.2</span> Tukey HSD (<em>Honestly Significant Difference</em>)</h3>
 <p>Setelah ANOVA menolak <span class="math inline">\(H_0\)</span>, Tukey HSD membandingkan semua pasangan <em>mean</em> sambil menjaga peluang kesalahan Tipe I keseluruhan (<em>familywise</em>) tetap di <span class="math inline">\(\alpha\)</span>. Hasilnya berupa selisih <em>mean</em>, selang kepercayaan simultan, dan <em>p-value</em> yang sudah disesuaikan.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb38"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb38-1"><a href="#cb38-1" aria-hidden="true" tabindex="-1"></a>tukey_metode <span class="ot">&lt;-</span> <span class="fu">TukeyHSD</span>(model_metode, <span class="at">conf.level =</span> <span class="fl">0.95</span>)</span>
@@ -1084,11 +1085,12 @@ Proyek-Diskusi     7 1.07437914 12.92562 0.0211259</code></pre>
 <hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
 </section>
 </section>
-<section id="studi-kasus-komprehensif-pakan-anak-ayam-chickwts" class="level1" data-number="16">
-<h1 data-number="16"><span class="header-section-number">16</span> Studi Kasus Komprehensif: Pakan Anak Ayam (<code>chickwts</code>)</h1>
+<section id="studi-kasus-komprehensif-pakan-anak-ayam-chickwts" class="level2" data-number="9.8">
+<h2 data-number="9.8" class="anchored" data-anchor-id="studi-kasus-komprehensif-pakan-anak-ayam-chickwts"><span class="header-section-number">9.8</span> Studi Kasus Komprehensif: Pakan Anak Ayam (<code>chickwts</code>)</h2>
 <p><strong>Konteks:</strong> Seorang peternak ingin mengetahui apakah jenis pakan memengaruhi berat anak ayam umur <span class="math inline">\(6\)</span> minggu, dan pakan mana yang sebaiknya dipilih. Data: <span class="math inline">\(71\)</span> anak ayam yang diacak ke <span class="math inline">\(6\)</span> jenis pakan.</p>
-<section id="langkah-1-eksplorasi" class="level2" data-number="16.1">
-<h2 data-number="16.1" class="anchored" data-anchor-id="langkah-1-eksplorasi"><span class="header-section-number">16.1</span> Langkah 1: Eksplorasi</h2>
+<section id="langkah-1-eksplorasi" class="level3" data-number="9.8.1">
+<h3 data-number="9.8.1" class="anchored" data-anchor-id="langkah-1-eksplorasi"><span class="header-section-number">9.8.1</span> Langkah 1: Eksplorasi</h3>
+<p>Langkah pertama adalah mengurutkan kategori pakan berdasarkan median beratnya, menghitung ringkasan statistik deskriptif (<span class="math inline">\(n\)</span>, <em>mean</em>, dan <em>SD</em>), serta memvisualisasikan sebaran berat anak ayam per jenis pakan menggunakan <em>boxplot</em> dan <em>stripchart</em>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb42"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb42-1"><a href="#cb42-1" aria-hidden="true" tabindex="-1"></a>ck <span class="ot">&lt;-</span> chickwts</span>
 <span id="cb42-2"><a href="#cb42-2" aria-hidden="true" tabindex="-1"></a>ck<span class="sc">$</span>feed <span class="ot">&lt;-</span> <span class="fu">reorder</span>(ck<span class="sc">$</span>feed, ck<span class="sc">$</span>weight, <span class="at">FUN =</span> median)</span>
@@ -1161,9 +1163,9 @@ Proyek-Diskusi     7 1.07437914 12.92562 0.0211259</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb44"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb44-1"><a href="#cb44-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">2</span>) <span class="sc">+</span> <span class="fl">0.1</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="langkah-2-hipotesis-dan-anova" class="level2" data-number="16.2">
-<h2 data-number="16.2" class="anchored" data-anchor-id="langkah-2-hipotesis-dan-anova"><span class="header-section-number">16.2</span> Langkah 2: Hipotesis dan ANOVA</h2>
-<p><span class="math inline">\(H_0\)</span>: rata-rata berat sama untuk keenam pakan; <span class="math inline">\(H_1\)</span>: setidaknya satu pakan berbeda; <span class="math inline">\(\alpha = 0{,}05\)</span>.</p>
+<section id="langkah-2-hipotesis-dan-anova" class="level3" data-number="9.8.2">
+<h3 data-number="9.8.2" class="anchored" data-anchor-id="langkah-2-hipotesis-dan-anova"><span class="header-section-number">9.8.2</span> Langkah 2: Hipotesis dan ANOVA</h3>
+<p>Kita menguji hipotesis nol bahwa keenam jenis pakan menghasilkan rata-rata berat anak ayam yang identik (<span class="math inline">\(H_0: \mu_1 = \mu_2 = \cdots = \mu_6\)</span>) melawan hipotesis alternatif bahwa setidaknya ada satu jenis pakan dengan rata-rata berat berbeda (<span class="math inline">\(H_1\)</span>), pada taraf signifikansi <span class="math inline">\(\alpha = 0{,}05\)</span>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb45"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb45-1"><a href="#cb45-1" aria-hidden="true" tabindex="-1"></a>model_ck <span class="ot">&lt;-</span> <span class="fu">aov</span>(weight <span class="sc">~</span> feed, <span class="at">data =</span> ck)</span>
 <span id="cb45-2"><a href="#cb45-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_ck)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1182,8 +1184,9 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
 </section>
-<section id="langkah-3-asumsi" class="level2" data-number="16.3">
-<h2 data-number="16.3" class="anchored" data-anchor-id="langkah-3-asumsi"><span class="header-section-number">16.3</span> Langkah 3: Asumsi</h2>
+<section id="langkah-3-asumsi" class="level3" data-number="9.8.3">
+<h3 data-number="9.8.3" class="anchored" data-anchor-id="langkah-3-asumsi"><span class="header-section-number">9.8.3</span> Langkah 3: Asumsi</h3>
+<p>Selanjutnya, kita memeriksa asumsi normalitas residual melalui QQ-plot serta homogenitas varians melalui plot <em>residual vs fitted</em> dan rasio simpangan baku terbesar terhadap terkecil, sekaligus membandingkannya dengan hasil Welch ANOVA.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb49"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb49-1"><a href="#cb49-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mfrow =</span> <span class="fu">c</span>(<span class="dv">1</span>, <span class="dv">2</span>))</span>
 <span id="cb49-2"><a href="#cb49-2" aria-hidden="true" tabindex="-1"></a><span class="fu">qqnorm</span>(<span class="fu">residuals</span>(model_ck), <span class="at">pch =</span> <span class="dv">16</span>, <span class="at">col =</span> <span class="st">"#4C72B0"</span>, <span class="at">main =</span> <span class="st">"QQ-plot residual"</span>)</span>
@@ -1215,8 +1218,9 @@ F = 19.662, num df = 5.000, denom df = 29.952, p-value = 1.177e-08</code></pre>
 </div>
 </div>
 </section>
-<section id="langkah-4-tukey-hsd" class="level2" data-number="16.4">
-<h2 data-number="16.4" class="anchored" data-anchor-id="langkah-4-tukey-hsd"><span class="header-section-number">16.4</span> Langkah 4: Tukey HSD</h2>
+<section id="langkah-4-tukey-hsd" class="level3" data-number="9.8.4">
+<h3 data-number="9.8.4" class="anchored" data-anchor-id="langkah-4-tukey-hsd"><span class="header-section-number">9.8.4</span> Langkah 4: Tukey HSD</h3>
+<p>Karena hasil ANOVA menolak <span class="math inline">\(H_0\)</span>, kita menjalankan uji lanjut Tukey HSD untuk mengidentifikasi pasangan jenis pakan mana saja yang memiliki perbedaan rata-rata berat yang signifikan secara simultan.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb54"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb54-1"><a href="#cb54-1" aria-hidden="true" tabindex="-1"></a>tk <span class="ot">&lt;-</span> <span class="fu">TukeyHSD</span>(model_ck)</span>
 <span id="cb54-2"><a href="#cb54-2" aria-hidden="true" tabindex="-1"></a>tk_tab <span class="ot">&lt;-</span> <span class="fu">as.data.frame</span>(tk<span class="sc">$</span>feed)</span>
@@ -1355,8 +1359,9 @@ F = 19.662, num df = 5.000, denom df = 29.952, p-value = 1.177e-08</code></pre>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb56"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb56-1"><a href="#cb56-1" aria-hidden="true" tabindex="-1"></a><span class="fu">par</span>(<span class="at">mar =</span> <span class="fu">c</span>(<span class="dv">5</span>, <span class="dv">4</span>, <span class="dv">4</span>, <span class="dv">2</span>) <span class="sc">+</span> <span class="fl">0.1</span>)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 </section>
-<section id="pertanyaan-diskusi-dan-jawaban" class="level2" data-number="16.5">
-<h2 data-number="16.5" class="anchored" data-anchor-id="pertanyaan-diskusi-dan-jawaban"><span class="header-section-number">16.5</span> Pertanyaan Diskusi dan Jawaban</h2>
+<section id="pertanyaan-diskusi-dan-jawaban" class="level3" data-number="9.8.5">
+<h3 data-number="9.8.5" class="anchored" data-anchor-id="pertanyaan-diskusi-dan-jawaban"><span class="header-section-number">9.8.5</span> Pertanyaan Diskusi dan Jawaban</h3>
+<p>Berikut adalah rangkuman interpretasi praktis dan jawaban atas pertanyaan-pertanyaan kunci berdasarkan seluruh tahapan analisis dataset <code>chickwts</code> di atas:</p>
 <ol type="1">
 <li><strong>Apakah jenis pakan berpengaruh terhadap berat?</strong> Ya. <span class="math inline">\(F(5, 65) = 15{,}37\)</span>, <span class="math inline">\(p &lt; 0{,}001\)</span>, dengan <span class="math inline">\(\eta^2 = 0{,}54\)</span> — sekitar <span class="math inline">\(54\%\)</span> variasi berat dijelaskan oleh jenis pakan (efek besar). Welch ANOVA memberikan kesimpulan yang sama (<span class="math inline">\(F(5; 29{,}95) = 19{,}66\)</span>, <span class="math inline">\(p = 1{,}18 \times 10^{-8}\)</span>).</li>
 <li><strong>Apakah asumsi terpenuhi?</strong> Residual kira-kira normal dan rasio SD terbesar/terkecil sekitar <span class="math inline">\(1{,}68\)</span> (di bawah <span class="math inline">\(2\)</span>). Ukuran kelompok hampir seimbang (<span class="math inline">\(10\text{–}14\)</span>). ANOVA klasik layak dipakai.</li>
@@ -1366,13 +1371,15 @@ F = 19.662, num df = 5.000, denom df = 29.952, p-value = 1.177e-08</code></pre>
 <hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
 </section>
 </section>
-<section id="latihan-mandiri" class="level1" data-number="17">
-<h1 data-number="17"><span class="header-section-number">17</span> Latihan Mandiri</h1>
-<section id="latihan-utama-plantgrowth" class="level2" data-number="17.1">
-<h2 data-number="17.1" class="anchored" data-anchor-id="latihan-utama-plantgrowth"><span class="header-section-number">17.1</span> Latihan Utama: <code>PlantGrowth</code></h2>
+<section id="latihan-mandiri" class="level2" data-number="9.9">
+<h2 data-number="9.9" class="anchored" data-anchor-id="latihan-mandiri"><span class="header-section-number">9.9</span> Latihan Mandiri</h2>
+<p>Bagian ini berisi rangkaian latihan terstruktur untuk mengasah pemahaman penerapan One-Way ANOVA, pemeriksaan asumsi, transformasi data, dan interpretasi hasil pada dataset bawaan R serta soal-soal konseptual.</p>
+<section id="latihan-utama-plantgrowth" class="level3" data-number="9.9.1">
+<h3 data-number="9.9.1" class="anchored" data-anchor-id="latihan-utama-plantgrowth"><span class="header-section-number">9.9.1</span> Latihan Utama: <code>PlantGrowth</code></h3>
 <p>Dataset <code>PlantGrowth</code> berisi berat kering (<code>weight</code>) <span class="math inline">\(30\)</span> tanaman dari tiga kelompok: kontrol (<code>ctrl</code>) dan dua perlakuan (<code>trt1</code>, <code>trt2</code>).</p>
-<section id="tugas-1-ringkasan-dan-visualisasi-per-kelompok" class="level3" data-number="17.1.1">
-<h3 data-number="17.1.1" class="anchored" data-anchor-id="tugas-1-ringkasan-dan-visualisasi-per-kelompok"><span class="header-section-number">17.1.1</span> Tugas 1: Ringkasan dan visualisasi per kelompok</h3>
+<section id="tugas-1-ringkasan-dan-visualisasi-per-kelompok" class="level4">
+<h4 class="anchored" data-anchor-id="tugas-1-ringkasan-dan-visualisasi-per-kelompok">Tugas 1: Ringkasan dan visualisasi per kelompok</h4>
+<p>Hitung ukuran sampel, rata-rata, dan simpangan baku berat kering tanaman untuk setiap kelompok, lalu tampilkan distribusi datanya menggunakan <em>boxplot</em>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb57"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb57-1"><a href="#cb57-1" aria-hidden="true" tabindex="-1"></a><span class="fu">tapply</span>(PlantGrowth<span class="sc">$</span>weight, PlantGrowth<span class="sc">$</span>group, <span class="cf">function</span>(v) <span class="fu">round</span>(<span class="fu">c</span>(<span class="at">n =</span> <span class="fu">length</span>(v), <span class="at">Mean =</span> <span class="fu">mean</span>(v), <span class="at">SD =</span> <span class="fu">sd</span>(v)), <span class="dv">3</span>))</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1399,8 +1406,9 @@ $trt2
 </div>
 </div>
 </section>
-<section id="tugas-2-hitung-ssb-ssw-sst-dan-f-secara-manual" class="level3" data-number="17.1.2">
-<h3 data-number="17.1.2" class="anchored" data-anchor-id="tugas-2-hitung-ssb-ssw-sst-dan-f-secara-manual"><span class="header-section-number">17.1.2</span> Tugas 2: Hitung SSB, SSW, SST, dan F secara manual</h3>
+<section id="tugas-2-hitung-ssb-ssw-sst-dan-f-secara-manual" class="level4">
+<h4 class="anchored" data-anchor-id="tugas-2-hitung-ssb-ssw-sst-dan-f-secara-manual">Tugas 2: Hitung SSB, SSW, SST, dan F secara manual</h4>
+<p>Gunakan rumus dekomposisi variasi untuk menghitung komponen <span class="math inline">\(SSB\)</span>, <span class="math inline">\(SSW\)</span>, <span class="math inline">\(SST\)</span>, statistik uji <span class="math inline">\(F\)</span>, serta nilai <em>p-value</em> secara manual di R.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb60"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb60-1"><a href="#cb60-1" aria-hidden="true" tabindex="-1"></a>yp <span class="ot">&lt;-</span> PlantGrowth<span class="sc">$</span>weight; gp <span class="ot">&lt;-</span> PlantGrowth<span class="sc">$</span>group</span>
 <span id="cb60-2"><a href="#cb60-2" aria-hidden="true" tabindex="-1"></a>mp <span class="ot">&lt;-</span> <span class="fu">tapply</span>(yp, gp, mean); np <span class="ot">&lt;-</span> <span class="fu">tapply</span>(yp, gp, length); gm <span class="ot">&lt;-</span> <span class="fu">mean</span>(yp)</span>
@@ -1415,8 +1423,9 @@ $trt2
 </div>
 </div>
 </section>
-<section id="tugas-3-periksa-dengan-aov-dan-periksa-asumsi" class="level3" data-number="17.1.3">
-<h3 data-number="17.1.3" class="anchored" data-anchor-id="tugas-3-periksa-dengan-aov-dan-periksa-asumsi"><span class="header-section-number">17.1.3</span> Tugas 3: Periksa dengan <code>aov()</code> dan periksa asumsi</h3>
+<section id="tugas-3-periksa-dengan-aov-dan-periksa-asumsi" class="level4">
+<h4 class="anchored" data-anchor-id="tugas-3-periksa-dengan-aov-dan-periksa-asumsi">Tugas 3: Periksa dengan <code>aov()</code> dan periksa asumsi</h4>
+<p>Verifikasi hasil perhitungan manual di atas menggunakan fungsi <code>aov()</code> dan periksa rasio simpangan baku antarkelompok untuk mengevaluasi kesamaan varians.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb62"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb62-1"><a href="#cb62-1" aria-hidden="true" tabindex="-1"></a>model_pg <span class="ot">&lt;-</span> <span class="fu">aov</span>(weight <span class="sc">~</span> group, <span class="at">data =</span> PlantGrowth)</span>
 <span id="cb62-2"><a href="#cb62-2" aria-hidden="true" tabindex="-1"></a><span class="fu">summary</span>(model_pg)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
@@ -1433,8 +1442,9 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 </div>
 </section>
-<section id="tugas-4-uji-lanjut-tukey-hsd" class="level3" data-number="17.1.4">
-<h3 data-number="17.1.4" class="anchored" data-anchor-id="tugas-4-uji-lanjut-tukey-hsd"><span class="header-section-number">17.1.4</span> Tugas 4: Uji lanjut Tukey HSD</h3>
+<section id="tugas-4-uji-lanjut-tukey-hsd" class="level4">
+<h4 class="anchored" data-anchor-id="tugas-4-uji-lanjut-tukey-hsd">Tugas 4: Uji lanjut Tukey HSD</h4>
+<p>Lakukan perbandingan berganda antarkelompok dengan <code>TukeyHSD()</code> untuk mengetahui pasangan perlakuan mana yang berbeda secara signifikan.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb66"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb66-1"><a href="#cb66-1" aria-hidden="true" tabindex="-1"></a><span class="fu">TukeyHSD</span>(model_pg)</span></code></pre></div><button title="Salin ke Papan Klip" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
@@ -1451,12 +1461,13 @@ trt2-trt1  0.865  0.1737839 1.5562161 0.0120064</code></pre>
 </div>
 </div>
 </section>
-<section id="tugas-5-tuliskan-kesimpulan" class="level3" data-number="17.1.5">
-<h3 data-number="17.1.5" class="anchored" data-anchor-id="tugas-5-tuliskan-kesimpulan"><span class="header-section-number">17.1.5</span> Tugas 5: Tuliskan kesimpulan</h3>
+<section id="tugas-5-tuliskan-kesimpulan" class="level4">
+<h4 class="anchored" data-anchor-id="tugas-5-tuliskan-kesimpulan">Tugas 5: Tuliskan kesimpulan</h4>
+<p>Susun interpretasi hasil uji ANOVA dan Tukey HSD dalam konteks eksperimen pertumbuhan tanaman berikut.</p>
 <p><strong>Jawaban:</strong> ANOVA menunjukkan perbedaan rata-rata berat antarkelompok, <span class="math inline">\(F(2, 27) = 4{,}85\)</span>, <span class="math inline">\(p = 0{,}0159\)</span>, <span class="math inline">\(\eta^2 = 0{,}26\)</span>. Tukey HSD menunjukkan perbedaan signifikan hanya antara <code>trt1</code> dan <code>trt2</code> (<code>trt2</code> lebih berat, selisih <span class="math inline">\(0{,}865\)</span>, <span class="math inline">\(p\ \text{adj} = 0{,}012\)</span>); tidak satu pun perlakuan berbeda signifikan dari kontrol (<code>ctrl</code>). Artinya, belum ada bukti bahwa masing-masing perlakuan lebih baik daripada tanpa perlakuan — temuan yang tidak akan terlihat jika kita hanya berhenti pada “ANOVA signifikan”.</p>
 </section>
-<section id="tugas-6-tantangan-insectsprays-dan-pelanggaran-asumsi" class="level3" data-number="17.1.6">
-<h3 data-number="17.1.6" class="anchored" data-anchor-id="tugas-6-tantangan-insectsprays-dan-pelanggaran-asumsi"><span class="header-section-number">17.1.6</span> Tugas 6 (Tantangan): <code>InsectSprays</code> dan pelanggaran asumsi</h3>
+<section id="tugas-6-tantangan-insectsprays-dan-pelanggaran-asumsi" class="level4">
+<h4 class="anchored" data-anchor-id="tugas-6-tantangan-insectsprays-dan-pelanggaran-asumsi">Tugas 6 (Tantangan): <code>InsectSprays</code> dan pelanggaran asumsi</h4>
 <p>Dataset <code>InsectSprays</code> berisi jumlah serangga (<code>count</code>) setelah disemprot enam jenis insektisida.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb68"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb68-1"><a href="#cb68-1" aria-hidden="true" tabindex="-1"></a>sd_is <span class="ot">&lt;-</span> <span class="fu">tapply</span>(InsectSprays<span class="sc">$</span>count, InsectSprays<span class="sc">$</span>spray, sd)</span>
@@ -1503,10 +1514,11 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 <p><strong>Jawaban:</strong> Pada skala asli, rasio SD jauh di atas <span class="math inline">\(2\)</span> (<span class="math inline">\(3{,}59\)</span>) — kelompok ber-<em>mean</em> besar juga bervarians besar (khas data hitungan). Dua solusi: <strong>Welch ANOVA</strong> (<span class="math inline">\(F(5; 30{,}04) = 36{,}07\)</span>, <span class="math inline">\(p = 8{,}00 \times 10^{-12}\)</span>), atau <strong>transformasi akar kuadrat</strong> (<code>sqrt(count)</code>) yang menstabilkan varians (rasio SD turun menjadi <span class="math inline">\(1{,}54\)</span>, <span class="math inline">\(F(5, 66) = 44{,}8\)</span>, <span class="math inline">\(p &lt; 2 \times 10^{-16}\)</span>). Keduanya menunjukkan perbedaan yang sangat signifikan antarjenis insektisida.</p>
 </section>
 </section>
-<section id="latihan-tambahan-self-check" class="level2" data-number="17.2">
-<h2 data-number="17.2" class="anchored" data-anchor-id="latihan-tambahan-self-check"><span class="header-section-number">17.2</span> Latihan Tambahan (Self-Check)</h2>
-<section id="soal-a-melengkapi-tabel-anova" class="level3" data-number="17.2.1">
-<h3 data-number="17.2.1" class="anchored" data-anchor-id="soal-a-melengkapi-tabel-anova"><span class="header-section-number">17.2.1</span> Soal A: Melengkapi Tabel ANOVA</h3>
+<section id="latihan-tambahan-self-check" class="level3" data-number="9.9.2">
+<h3 data-number="9.9.2" class="anchored" data-anchor-id="latihan-tambahan-self-check"><span class="header-section-number">9.9.2</span> Latihan Tambahan (Self-Check)</h3>
+<p>Kerjakan empat soal konseptual dan hitungan singkat berikut untuk menguji penguasaan materi uji <span class="math inline">\(F\)</span> dan One-Way ANOVA secara mandiri.</p>
+<section id="soal-a-melengkapi-tabel-anova" class="level4">
+<h4 class="anchored" data-anchor-id="soal-a-melengkapi-tabel-anova">Soal A: Melengkapi Tabel ANOVA</h4>
 <p>Lengkapi tabel ANOVA: <span class="math inline">\(k = 4\)</span> kelompok, <span class="math inline">\(N = 40\)</span>, <span class="math inline">\(SSB = 360\)</span>, <span class="math inline">\(SST = 1.260\)</span>. Hitung <span class="math inline">\(df\)</span>, <span class="math inline">\(MS\)</span>, <span class="math inline">\(F\)</span>, dan keputusan pada <span class="math inline">\(\alpha = 0{,}05\)</span>.</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb77"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb77-1"><a href="#cb77-1" aria-hidden="true" tabindex="-1"></a>ssb_a <span class="ot">&lt;-</span> <span class="dv">360</span>; sst_a <span class="ot">&lt;-</span> <span class="dv">1260</span>; ssw_a <span class="ot">&lt;-</span> sst_a <span class="sc">-</span> ssb_a</span>
@@ -1531,13 +1543,13 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 <p><strong>Jawaban:</strong> <span class="math inline">\(SSW = \mathbf{900}\)</span>, <span class="math inline">\(df_B = \mathbf{3}\)</span>, <span class="math inline">\(df_W = \mathbf{36}\)</span>, <span class="math inline">\(df_T = \mathbf{39}\)</span>, <span class="math inline">\(MSB = \mathbf{120}\)</span>, <span class="math inline">\(MSW = \mathbf{25}\)</span>, <span class="math inline">\(F = \mathbf{4{,}80}\)</span>. Karena <span class="math inline">\(F = 4{,}80 &gt; F_{\text{kritis}} = 2{,}87\)</span> (<span class="math inline">\(p = \mathbf{0{,}0065}\)</span>), <strong>tolak <span class="math inline">\(H_0\)</span></strong> pada <span class="math inline">\(\alpha = 0{,}05\)</span>, dengan <span class="math inline">\(\eta^2 = \mathbf{0{,}286}\)</span> (efek besar).</p>
 </section>
-<section id="soal-b-penulisan-hipotesis-alternatif-anova" class="level3" data-number="17.2.2">
-<h3 data-number="17.2.2" class="anchored" data-anchor-id="soal-b-penulisan-hipotesis-alternatif-anova"><span class="header-section-number">17.2.2</span> Soal B: Penulisan Hipotesis Alternatif ANOVA</h3>
+<section id="soal-b-penulisan-hipotesis-alternatif-anova" class="level4">
+<h4 class="anchored" data-anchor-id="soal-b-penulisan-hipotesis-alternatif-anova">Soal B: Penulisan Hipotesis Alternatif ANOVA</h4>
 <p>Mengapa <span class="math inline">\(H_1\)</span> pada ANOVA tidak boleh ditulis <em>“<span class="math inline">\(\mu_1 \ne \mu_2 \ne \mu_3\)</span>”?</em></p>
 <p><strong>Jawaban:</strong> Karena <span class="math inline">\(H_1\)</span> ANOVA hanya menyatakan <strong>setidaknya satu <em>mean</em> berbeda</strong>. Penulisan <span class="math inline">\(\mu_1 \ne \mu_2 \ne \mu_3\)</span> menyiratkan semua <em>mean</em> berbeda satu sama lain, padahal ANOVA signifikan bisa terjadi walaupun hanya satu kelompok yang berbeda dari lainnya.</p>
 </section>
-<section id="soal-c-uji-kesamaan-dua-varians" class="level3" data-number="17.2.3">
-<h3 data-number="17.2.3" class="anchored" data-anchor-id="soal-c-uji-kesamaan-dua-varians"><span class="header-section-number">17.2.3</span> Soal C: Uji Kesamaan Dua Varians</h3>
+<section id="soal-c-uji-kesamaan-dua-varians" class="level4">
+<h4 class="anchored" data-anchor-id="soal-c-uji-kesamaan-dua-varians">Soal C: Uji Kesamaan Dua Varians</h4>
 <p>Dua sampel: <span class="math inline">\(n_1 = 13\)</span>, <span class="math inline">\(s_1 = 8{,}2\)</span>; <span class="math inline">\(n_2 = 16\)</span>, <span class="math inline">\(s_2 = 4{,}9\)</span>. Uji kesamaan varians (dua arah, <span class="math inline">\(\alpha = 0{,}05\)</span>).</p>
 <div class="cell">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb79"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb79-1"><a href="#cb79-1" aria-hidden="true" tabindex="-1"></a>f_c <span class="ot">&lt;-</span> <span class="fl">8.2</span><span class="sc">^</span><span class="dv">2</span> <span class="sc">/</span> <span class="fl">4.9</span><span class="sc">^</span><span class="dv">2</span></span>
@@ -1556,8 +1568,8 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </div>
 <p><strong>Jawaban:</strong> <span class="math inline">\(F = \mathbf{2{,}80}\)</span> (<span class="math inline">\(df_1 = 12\)</span>, <span class="math inline">\(df_2 = 15\)</span>), <span class="math inline">\(F_{\text{kritis atas}} = \mathbf{2{,}96}\)</span>, <span class="math inline">\(p = \mathbf{0{,}063} \Rightarrow\)</span> <strong>gagal menolak <span class="math inline">\(H_0\)</span></strong> pada taraf <span class="math inline">\(5\%\)</span>.</p>
 </section>
-<section id="soal-d-evaluasi-uji-lanjut-tanpa-anova-signifikan" class="level3" data-number="17.2.4">
-<h3 data-number="17.2.4" class="anchored" data-anchor-id="soal-d-evaluasi-uji-lanjut-tanpa-anova-signifikan"><span class="header-section-number">17.2.4</span> Soal D: Evaluasi Uji Lanjut Tanpa ANOVA Signifikan</h3>
+<section id="soal-d-evaluasi-uji-lanjut-tanpa-anova-signifikan" class="level4">
+<h4 class="anchored" data-anchor-id="soal-d-evaluasi-uji-lanjut-tanpa-anova-signifikan">Soal D: Evaluasi Uji Lanjut Tanpa ANOVA Signifikan</h4>
 <p>Seorang peneliti membandingkan <span class="math inline">\(5\)</span> kelompok. ANOVA menghasilkan <span class="math inline">\(p = 0{,}21\)</span>, tetapi ia tetap menjalankan uji <span class="math inline">\(t\)</span> untuk semua pasangan dan melaporkan satu pasangan dengan <span class="math inline">\(p = 0{,}03\)</span> sebagai <em>“temuan penting”</em>. Kritik praktik ini.</p>
 <p><strong>Jawaban:</strong></p>
 <ol type="1">
@@ -1569,8 +1581,9 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </section>
 </section>
 </section>
-<section id="kesalahan-umum-dalam-uji-f-dan-anova" class="level1" data-number="18">
-<h1 data-number="18"><span class="header-section-number">18</span> Kesalahan Umum dalam Uji F dan ANOVA</h1>
+<section id="kesalahan-umum-dalam-uji-f-dan-anova" class="level2" data-number="9.10">
+<h2 data-number="9.10" class="anchored" data-anchor-id="kesalahan-umum-dalam-uji-f-dan-anova"><span class="header-section-number">9.10</span> Kesalahan Umum dalam Uji F dan ANOVA</h2>
+<p>Dalam praktik analisis data, terdapat beberapa kekeliruan metodologis maupun interpretasi yang sering terjadi saat menerapkan uji <span class="math inline">\(F\)</span> dan One-Way ANOVA. Perhatikan daftar berikut agar terhindar dari kesalahan serupa:</p>
 <ol type="1">
 <li><strong>Melakukan banyak uji <span class="math inline">\(t\)</span> alih-alih ANOVA</strong> — kesalahan Tipe I keseluruhan melonjak.</li>
 <li><strong>Menafsirkan ANOVA signifikan sebagai “semua <em>mean</em> berbeda”</strong> — yang benar: setidaknya satu berbeda.</li>
@@ -1585,8 +1598,9 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </ol>
 <hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
 </section>
-<section id="cheat-sheet-fungsi-r-yang-digunakan" class="level1" data-number="19">
-<h1 data-number="19"><span class="header-section-number">19</span> Cheat Sheet: Fungsi R yang Digunakan</h1>
+<section id="cheat-sheet-fungsi-r-yang-digunakan" class="level2" data-number="9.11">
+<h2 data-number="9.11" class="anchored" data-anchor-id="cheat-sheet-fungsi-r-yang-digunakan"><span class="header-section-number">9.11</span> Cheat Sheet: Fungsi R yang Digunakan</h2>
+<p>Tabel ringkas di bawah ini merangkum seluruh fungsi base R yang digunakan sepanjang praktikum ini beserta kegunaan utamanya:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -1659,8 +1673,9 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </table>
 <hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
 </section>
-<section id="glosarium-istilah" class="level1" data-number="20">
-<h1 data-number="20"><span class="header-section-number">20</span> Glosarium Istilah</h1>
+<section id="glosarium-istilah" class="level2" data-number="9.12">
+<h2 data-number="9.12" class="anchored" data-anchor-id="glosarium-istilah"><span class="header-section-number">9.12</span> Glosarium Istilah</h2>
+<p>Daftar istilah berikut memuat definisi singkat dari konsep-konsep kunci dalam pengujian kesamaan varians dan analisis varians satu arah:</p>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -1741,8 +1756,9 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </table>
 <hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
 </section>
-<section id="rangkuman-dan-kesimpulan" class="level1" data-number="21">
-<h1 data-number="21"><span class="header-section-number">21</span> Rangkuman dan Kesimpulan</h1>
+<section id="rangkuman-dan-kesimpulan" class="level2" data-number="9.13">
+<h2 data-number="9.13" class="anchored" data-anchor-id="rangkuman-dan-kesimpulan"><span class="header-section-number">9.13</span> Rangkuman dan Kesimpulan</h2>
+<p>Sebagai penutup praktikum pertemuan ini, berikut adalah poin-poin utama yang perlu diingat mengenai uji <span class="math inline">\(F\)</span> dan One-Way ANOVA:</p>
 <ol type="1">
 <li>Banyak uji <span class="math inline">\(t\)</span> menggelembungkan kesalahan Tipe I; ANOVA menguji kesamaan <span class="math inline">\(k\)</span> <em>mean</em> dengan satu uji.</li>
 <li>Distribusi <span class="math inline">\(F\)</span> adalah distribusi rasio dua varians. Uji <span class="math inline">\(F\)</span> dua varians ada, tetapi sangat peka terhadap ketidaknormalan.</li>
@@ -1755,8 +1771,9 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1</code></pre>
 </blockquote>
 <hr style="border: 1px solid black; width: 50%; margin: 20px auto;">
 </section>
-<section id="referensi-pendukung" class="level1" data-number="22">
-<h1 data-number="22"><span class="header-section-number">22</span> Referensi Pendukung</h1>
+<section id="referensi-pendukung" class="level2" data-number="9.14">
+<h2 data-number="9.14" class="anchored" data-anchor-id="referensi-pendukung"><span class="header-section-number">9.14</span> Referensi Pendukung</h2>
+<p>Untuk memperdalam pemahaman teori maupun implementasi komputasi terkait materi pertemuan ini, silakan merujuk pada sumber-sumber berikut:</p>
 <ul>
 <li>Modul/slide perkuliahan <em>“Introduction to Statistics (SDT-1102)”</em> — Pertemuan 12: Uji F dan One-Way ANOVA.</li>
 <li>Montgomery, D. C. <em>Design and Analysis of Experiments</em>. Wiley (bab tentang eksperimen satu faktor).</li>

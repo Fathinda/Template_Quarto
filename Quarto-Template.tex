@@ -13958,7 +13958,25 @@ solusinya.
 
 \bookmarksetup{startatroot}
 
-\chapter{Masalah Uji Berganda}\label{masalah-uji-berganda}
+\chapter{Uji F dan One-Way ANOVA}\label{uji-f-dan-one-way-anova}
+
+Pada Pertemuan 7 kita melihat bahwa berat anak ayam (\texttt{chickwts})
+tampak berbeda-beda menurut enam jenis pakan. Bagaimana mengujinya
+secara formal? Uji \(t\) hanya membandingkan dua kelompok. Membandingkan
+enam kelompok berpasangan-pasangan membutuhkan \(\binom{6}{2} = 15\) uji
+\(t\) --- dan dari Pertemuan 10 kita tahu bahwa \(15\) uji dengan
+\(\alpha = 0{,}05\) membuat peluang setidaknya satu kesalahan Tipe I
+melonjak ke sekitar \(54\%\).
+
+\emph{Analysis of Variance} (\textbf{ANOVA}) menyelesaikan masalah ini
+dengan satu uji: apakah setidaknya satu \emph{mean} kelompok berbeda
+dari yang lain? Uniknya, ANOVA menjawab pertanyaan tentang \emph{mean}
+dengan cara membandingkan varians melalui statistik \(F\). Karena itu,
+bab ini dimulai dengan \textbf{uji \(F\)} untuk membandingkan dua
+varians, lalu berlanjut ke \textbf{One-Way ANOVA} dan uji lanjut
+(\emph{post-hoc}) \textbf{Tukey HSD}.
+
+\section{Masalah Uji Berganda}\label{masalah-uji-berganda}
 
 Jika kita membandingkan \(k\) kelompok dengan uji \(t\)
 berpasangan-pasangan, banyaknya uji adalah \(\binom{k}{2}\), dan peluang
@@ -14022,15 +14040,21 @@ Banyak_uji_t   Satu_ANOVA
 \end{verbatim}
 
 Pendekatan \(15\) uji \(t\) ``menemukan'' perbedaan palsu jauh lebih
-sering dari \(5\%\), sedangkan ANOVA menjaga kesalahan Tipe I di sekitar
-\(5\%\).
+sering dari \(5\%\) (sekitar \(53\%\), sesuai rumus
+\(1 - 0{,}95^{15} = 0{,}537\)), sedangkan satu kali uji ANOVA menjaga
+peluang kesalahan Tipe I keseluruhan tetap di sekitar \(\alpha = 5\%\).
+Inilah alasan utama mengapa perbandingan tiga kelompok atau lebih tidak
+boleh langsung dipecah menjadi banyak uji \(t\) tanpa koreksi.
 
-\bookmarksetup{startatroot}
-
-\chapter{Uji F: Membandingkan Dua
+\section{Uji F: Membandingkan Dua
 Varians}\label{uji-f-membandingkan-dua-varians}
 
-\section{Distribusi F}\label{distribusi-f}
+Sebelum masuk ke analisis varians untuk beberapa kelompok sekaligus,
+kita perlu memahami bagaimana cara membandingkan dua varians menggunakan
+uji \(F\). Bagian ini membahas bentuk dasar distribusi \(F\) beserta
+penerapan praktisnya dalam menguji konsistensi dua proses.
+
+\subsection{Distribusi F}\label{distribusi-f}
 
 Jika dua sampel independen berasal dari populasi normal dengan varians
 sama, maka rasio varians sampelnya mengikuti distribusi \(F\) dengan dua
@@ -14054,7 +14078,7 @@ berpusat di sekitar \(1\) (rasio varians yang sama).
 
 \pandocbounded{\includegraphics[keepaspectratio]{chapters/P12_files/figure-pdf/unnamed-chunk-3-1.pdf}}
 
-\section{Contoh: Konsistensi Dua Mesin
+\subsection{Contoh: Konsistensi Dua Mesin
 Pengisi}\label{contoh-konsistensi-dua-mesin-pengisi}
 
 Sebuah pabrik membandingkan konsistensi (bukan rata-rata) dua mesin
@@ -14116,9 +14140,16 @@ ratio of variances
           2.781645 
 \end{verbatim}
 
-\textbf{Kesimpulan:} Varians mesin A sekitar \(2{,}8\) kali varians
-mesin B (\(p = 0{,}048\)). Pada taraf \(5\%\), konsistensi kedua mesin
-berbeda secara signifikan; mesin B lebih konsisten.
+\textbf{Interpretasi \& Kesimpulan:} Statistik uji
+\(F = s_A^2 / s_B^2 = 38{,}01 / 13{,}56 = 2{,}803\) dengan derajat bebas
+\(df_1 = 21 - 1 = 20\) dan \(df_2 = 16 - 1 = 15\). Karena hipotesis
+alternatifnya dua arah (\(\sigma_A^2 \ne \sigma_B^2\)), \emph{p-value}
+dihitung dari dua kali luas ekor distribusi \(F\), menghasilkan
+\(p = 0{,}048 < 0{,}05\) (dan
+\(F_{\text{hitung}} = 2{,}803 > F_{\text{kritis atas}} = 2{,}756\)).
+Pada taraf \(5\%\), \(H_0\) ditolak: konsistensi kedua mesin berbeda
+secara signifikan, dan mesin B lebih konsisten karena variansnya jauh
+lebih kecil.
 
 \begin{quote}
 \textbf{Peringatan:} Uji \(F\) untuk dua varians sangat peka terhadap
@@ -14127,11 +14158,15 @@ dan Welch, jangan mengandalkan uji \(F\) --- cukup gunakan Welch
 (Pertemuan 11). Peran terpenting distribusi \(F\) justru ada di ANOVA.
 \end{quote}
 
-\bookmarksetup{startatroot}
+\section{Logika One-Way ANOVA}\label{logika-one-way-anova}
 
-\chapter{Logika One-Way ANOVA}\label{logika-one-way-anova}
+One-Way ANOVA digunakan untuk menguji apakah rata-rata dari tiga
+kelompok atau lebih berbeda secara signifikan berdasarkan satu faktor
+pengelompok. Subbab berikut menjelaskan perumusan hipotesis nol dan
+alternatifnya serta intuisi di balik perbandingan variasi antarkelompok
+dan dalam kelompok.
 
-\section{Hipotesis}\label{hipotesis}
+\subsection{Hipotesis}\label{hipotesis}
 
 Untuk \(k\) kelompok (satu faktor dengan \(k\) taraf):
 
@@ -14142,7 +14177,7 @@ Untuk \(k\) kelompok (satu faktor dengan \(k\) taraf):
 berarti ada perbedaan di suatu tempat; uji lanjut (\emph{post-hoc})
 diperlukan untuk menunjukkan di mana.
 
-\section{Antarkelompok vs Dalam
+\subsection{Antarkelompok vs Dalam
 Kelompok}\label{antarkelompok-vs-dalam-kelompok}
 
 Perhatikan dua skenario dengan \emph{mean} kelompok yang sama persis:
@@ -14212,11 +14247,14 @@ Jika \(H_0\) benar, keduanya menaksir varians yang sama sehingga
 \(F \approx 1\). Nilai \(F\) yang jauh lebih besar dari \(1\) menjadi
 bukti melawan \(H_0\).
 
-\bookmarksetup{startatroot}
+\section{Dekomposisi Variasi}\label{dekomposisi-variasi}
 
-\chapter{Dekomposisi Variasi}\label{dekomposisi-variasi}
+Inti dari perhitungan ANOVA adalah memecah variasi total data menjadi
+dua sumber utama: variasi yang berasal dari perbedaan antar-rata-rata
+kelompok dan variasi acak di dalam masing-masing kelompok. Berikut
+adalah rumus komponen variasi beserta ilustrasi perhitungan manualnya.
 
-\section{Rumus}\label{rumus}
+\subsection{Rumus}\label{rumus}
 
 Notasi: \(k\) kelompok, \(n_j\) observasi di kelompok \(j\),
 \(N = \sum n_j\); \(\bar{y}_j =\) \emph{mean} kelompok \(j\),
@@ -14253,7 +14291,7 @@ Variasi data terhadap \emph{mean} kelompoknya sendiri & \(N - k\) \\
 
 \[SST = SSB + SSW, \qquad df_T = df_B + df_W\]
 
-\section{Perhitungan Manual: Tiga Metode
+\subsection{Perhitungan Manual: Tiga Metode
 Belajar}\label{perhitungan-manual-tiga-metode-belajar}
 
 Lima belas mahasiswa diacak ke tiga metode belajar (masing-masing \(5\)
@@ -14337,11 +14375,19 @@ Diskusi & 5 & 76 & -0.33 & 0.56 & 40 \\
 Proyek & 5 & 83 & 6.67 & 222.22 & 50 \\
 \end{longtable}
 
-\bookmarksetup{startatroot}
+\section{Tabel ANOVA}\label{tabel-anova}
 
-\chapter{Tabel ANOVA}\label{tabel-anova}
+Hasil dekomposisi variasi (\emph{sum of squares}) beserta derajat
+bebasnya dirangkum ke dalam sebuah tabel standar untuk memperoleh nilai
+\emph{Mean Square} (\(MS\)), statistik uji \(F\), dan \emph{p-value}.
+Kita dapat menyusunnya baik secara manual maupun langsung menggunakan
+fungsi bawaan R.
 
-\section{Menyusun Tabel}\label{menyusun-tabel}
+\subsection{Menyusun Tabel}\label{menyusun-tabel}
+
+Struktur baku tabel One-Way ANOVA menghubungkan jumlah kuadrat (\(SS\))
+dan derajat bebas (\(df\)) menjadi rasio varians \(F\) sebagaimana
+dirinci pada tabel berikut:
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -14430,8 +14476,13 @@ Total & 571.3333 & 14 & NA & NA & NA \\
 [1] 3.885294
 \end{verbatim}
 
-\section{\texorpdfstring{Dengan
+\subsection{\texorpdfstring{Dengan
 \texttt{aov()}}{Dengan aov()}}\label{dengan-aov}
+
+Di R, perhitungan tabel ANOVA dapat dilakukan secara langsung
+menggunakan fungsi \texttt{aov()} diikuti \texttt{summary()}, lalu
+divisualisasikan pada kurva distribusi \(F\) untuk membandingkan posisi
+\(F\) hitung terhadap titik kritisnya.
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -14461,11 +14512,16 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 
 \pandocbounded{\includegraphics[keepaspectratio]{chapters/P12_files/figure-pdf/unnamed-chunk-8-1.pdf}}
 
-Hasilnya identik dengan perhitungan manual. \(F = 17{,}16\) jauh
-melebihi \(F\) kritis \(3{,}89\), dan
-\(\text{p-value} = 3{,}02 \times 10^{-4}\), sehingga \textbf{\(H_0\)
-ditolak}: setidaknya satu metode belajar menghasilkan rata-rata skor
-yang berbeda.
+Hasil fungsi \texttt{aov()} identik dengan perhitungan manual: dari
+dekomposisi \(SST = 540\) menjadi \(SSB = 400\)
+(\(df_B = 2 \Rightarrow MSB = 200\)) dan \(SSW = 140\)
+(\(df_W = 12 \Rightarrow MSW = 11{,}67\)), diperoleh
+\(F = MSB / MSW = 17{,}14\) (\(\approx 17{,}16\) setelah pembulatan).
+Nilai \(F\) hitung ini jauh melampaui titik kritis
+\(F_{0{,}05;(2,12)} = 3{,}89\) dengan
+\(\text{p-value} = 3{,}02 \times 10^{-4} < 0{,}05\), sehingga
+\textbf{\(H_0\) ditolak}: terdapat perbedaan rata-rata skor yang
+signifikan pada setidaknya satu metode belajar.
 
 \begin{quote}
 \textbf{Hubungan dengan uji \(t\):} Untuk dua kelompok, One-Way ANOVA
@@ -14486,9 +14542,12 @@ t_kuadrat         F
  7.346939  7.346939 
 \end{verbatim}
 
-\bookmarksetup{startatroot}
+\section{Asumsi dan Alternatif}\label{asumsi-dan-alternatif}
 
-\chapter{Asumsi dan Alternatif}\label{asumsi-dan-alternatif}
+Agar inferensi statistik dari One-Way ANOVA klasik valid, terdapat tiga
+asumsi utama yang perlu dipenuhi oleh data dan model. Tabel berikut
+merangkum setiap asumsi, cara memeriksanya secara visual maupun formal,
+serta langkah alternatif jika terjadi pelanggaran.
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -14566,7 +14625,7 @@ Bartlett's K-squared = 0.12404, df = 2, p-value = 0.9399
 Titik QQ-plot mengikuti garis, sebaran residual tiap kelompok serupa,
 dan rasio SD di bawah \(2\) --- asumsi terpenuhi secara wajar.
 
-\section{Welch ANOVA}\label{welch-anova}
+\subsection{Welch ANOVA}\label{welch-anova}
 
 Seperti uji \(t\) Welch, Welch ANOVA tidak mengasumsikan varians sama:
 
@@ -14598,12 +14657,20 @@ data:  skor and metode
 F = 17.162, num df = 2, denom df = 12, p-value = 0.0003022
 \end{verbatim}
 
-\bookmarksetup{startatroot}
+\section{Besar Efek dan Uji Lanjut}\label{besar-efek-dan-uji-lanjut}
 
-\chapter{Besar Efek dan Uji Lanjut}\label{besar-efek-dan-uji-lanjut}
+Nilai \emph{p-value} yang kecil pada uji ANOVA hanya menunjukkan bahwa
+perbedaan antarkelompok signifikan secara statistik, belum menggambarkan
+seberapa besar pengaruh faktor tersebut maupun pasangan mana saja yang
+berbeda. Oleh karena itu, analisis dilengkapi dengan ukuran besar efek
+(\(\eta^2\)) dan uji lanjut (\emph{post-hoc}).
 
-\section{\texorpdfstring{Eta Squared
+\subsection{\texorpdfstring{Eta Squared
 (\(\eta^2\))}{Eta Squared (\textbackslash eta\^{}2)}}\label{eta-squared-eta2}
+
+Besar efek pada One-Way ANOVA diukur menggunakan \emph{Eta Squared}
+(\(\eta^2\)), yang dihitung sebagai rasio antara jumlah kuadrat
+antarkelompok dan jumlah kuadrat total:
 
 \[\eta^2 = \frac{SSB}{SST}\]
 
@@ -14621,9 +14688,14 @@ kelompok. Pedoman kasar: sekitar \(0{,}01\) kecil, \(0{,}06\) sedang,
 [1] 0.741
 \end{verbatim}
 
-Sekitar \(74\%\) variasi skor tes dijelaskan oleh metode belajar.
+Nilai \(\eta^2 = SSB / SST = 400 / 540 = 0{,}741\) menunjukkan bahwa
+sekitar \textbf{\(74{,}1\%\)} variasi total skor tes mahasiswa dapat
+dijelaskan oleh perbedaan metode belajar, sedangkan sisanya
+(\(25{,}9\%\)) berasal dari variasi individu di dalam kelompok. Karena
+\(\eta^2 > 0{,}14\), pengaruh metode belajar tergolong \textbf{efek
+besar}.
 
-\section{\texorpdfstring{Tukey HSD (\emph{Honestly Significant
+\subsection{\texorpdfstring{Tukey HSD (\emph{Honestly Significant
 Difference})}{Tukey HSD (Honestly Significant Difference)}}\label{tukey-hsd-honestly-significant-difference}
 
 Setelah ANOVA menolak \(H_0\), Tukey HSD membandingkan semua pasangan
@@ -14681,9 +14753,7 @@ lalu melaporkan satu pasangan yang ``signifikan'' --- adalah bentuk
 \emph{p-hacking}.
 \end{quote}
 
-\bookmarksetup{startatroot}
-
-\chapter{\texorpdfstring{Studi Kasus Komprehensif: Pakan Anak Ayam
+\section{\texorpdfstring{Studi Kasus Komprehensif: Pakan Anak Ayam
 (\texttt{chickwts})}{Studi Kasus Komprehensif: Pakan Anak Ayam (chickwts)}}\label{studi-kasus-komprehensif-pakan-anak-ayam-chickwts}
 
 \textbf{Konteks:} Seorang peternak ingin mengetahui apakah jenis pakan
@@ -14691,7 +14761,12 @@ memengaruhi berat anak ayam umur \(6\) minggu, dan pakan mana yang
 sebaiknya dipilih. Data: \(71\) anak ayam yang diacak ke \(6\) jenis
 pakan.
 
-\section{Langkah 1: Eksplorasi}\label{langkah-1-eksplorasi}
+\subsection{Langkah 1: Eksplorasi}\label{langkah-1-eksplorasi}
+
+Langkah pertama adalah mengurutkan kategori pakan berdasarkan median
+beratnya, menghitung ringkasan statistik deskriptif (\(n\), \emph{mean},
+dan \emph{SD}), serta memvisualisasikan sebaran berat anak ayam per
+jenis pakan menggunakan \emph{boxplot} dan \emph{stripchart}.
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -14741,11 +14816,14 @@ casein & 12 & 323.6 & 64.4 \\
 \end{Highlighting}
 \end{Shaded}
 
-\section{Langkah 2: Hipotesis dan
+\subsection{Langkah 2: Hipotesis dan
 ANOVA}\label{langkah-2-hipotesis-dan-anova}
 
-\(H_0\): rata-rata berat sama untuk keenam pakan; \(H_1\): setidaknya
-satu pakan berbeda; \(\alpha = 0{,}05\).
+Kita menguji hipotesis nol bahwa keenam jenis pakan menghasilkan
+rata-rata berat anak ayam yang identik
+(\(H_0: \mu_1 = \mu_2 = \cdots = \mu_6\)) melawan hipotesis alternatif
+bahwa setidaknya ada satu jenis pakan dengan rata-rata berat berbeda
+(\(H_1\)), pada taraf signifikansi \(\alpha = 0{,}05\).
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -14774,7 +14852,12 @@ eta_kuadrat
       0.542 
 \end{verbatim}
 
-\section{Langkah 3: Asumsi}\label{langkah-3-asumsi}
+\subsection{Langkah 3: Asumsi}\label{langkah-3-asumsi}
+
+Selanjutnya, kita memeriksa asumsi normalitas residual melalui QQ-plot
+serta homogenitas varians melalui plot \emph{residual vs fitted} dan
+rasio simpangan baku terbesar terhadap terkecil, sekaligus
+membandingkannya dengan hasil Welch ANOVA.
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -14816,7 +14899,11 @@ data:  weight and feed
 F = 19.662, num df = 5.000, denom df = 29.952, p-value = 1.177e-08
 \end{verbatim}
 
-\section{Langkah 4: Tukey HSD}\label{langkah-4-tukey-hsd}
+\subsection{Langkah 4: Tukey HSD}\label{langkah-4-tukey-hsd}
+
+Karena hasil ANOVA menolak \(H_0\), kita menjalankan uji lanjut Tukey
+HSD untuk mengidentifikasi pasangan jenis pakan mana saja yang memiliki
+perbedaan rata-rata berat yang signifikan secara simultan.
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -14871,8 +14958,12 @@ casein-sunflower & -5.333 & -71.087 & 60.421 & 1.000 \\
 \end{Highlighting}
 \end{Shaded}
 
-\section{Pertanyaan Diskusi dan
+\subsection{Pertanyaan Diskusi dan
 Jawaban}\label{pertanyaan-diskusi-dan-jawaban-8}
+
+Berikut adalah rangkuman interpretasi praktis dan jawaban atas
+pertanyaan-pertanyaan kunci berdasarkan seluruh tahapan analisis dataset
+\texttt{chickwts} di atas:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -14903,19 +14994,25 @@ Jawaban}\label{pertanyaan-diskusi-dan-jawaban-8}
   selisih beserta selang kepercayaannya.
 \end{enumerate}
 
-\bookmarksetup{startatroot}
+\section{Latihan Mandiri}\label{latihan-mandiri-8}
 
-\chapter{Latihan Mandiri}\label{latihan-mandiri-8}
+Bagian ini berisi rangkaian latihan terstruktur untuk mengasah pemahaman
+penerapan One-Way ANOVA, pemeriksaan asumsi, transformasi data, dan
+interpretasi hasil pada dataset bawaan R serta soal-soal konseptual.
 
-\section{\texorpdfstring{Latihan Utama:
+\subsection{\texorpdfstring{Latihan Utama:
 \texttt{PlantGrowth}}{Latihan Utama: PlantGrowth}}\label{latihan-utama-plantgrowth}
 
 Dataset \texttt{PlantGrowth} berisi berat kering (\texttt{weight})
 \(30\) tanaman dari tiga kelompok: kontrol (\texttt{ctrl}) dan dua
 perlakuan (\texttt{trt1}, \texttt{trt2}).
 
-\subsection{Tugas 1: Ringkasan dan visualisasi per
+\subsubsection{Tugas 1: Ringkasan dan visualisasi per
 kelompok}\label{tugas-1-ringkasan-dan-visualisasi-per-kelompok}
+
+Hitung ukuran sampel, rata-rata, dan simpangan baku berat kering tanaman
+untuk setiap kelompok, lalu tampilkan distribusi datanya menggunakan
+\emph{boxplot}.
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -14946,8 +15043,12 @@ $trt2
 
 \pandocbounded{\includegraphics[keepaspectratio]{chapters/P12_files/figure-pdf/unnamed-chunk-18-1.pdf}}
 
-\subsection{Tugas 2: Hitung SSB, SSW, SST, dan F secara
+\subsubsection{Tugas 2: Hitung SSB, SSW, SST, dan F secara
 manual}\label{tugas-2-hitung-ssb-ssw-sst-dan-f-secara-manual}
+
+Gunakan rumus dekomposisi variasi untuk menghitung komponen \(SSB\),
+\(SSW\), \(SST\), statistik uji \(F\), serta nilai \emph{p-value} secara
+manual di R.
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -14966,9 +15067,13 @@ manual}\label{tugas-2-hitung-ssb-ssw-sst-dan-f-secara-manual}
  3.7663 10.4921 14.2584  4.8461  0.0159 
 \end{verbatim}
 
-\subsection{\texorpdfstring{Tugas 3: Periksa dengan \texttt{aov()} dan
-periksa
+\subsubsection{\texorpdfstring{Tugas 3: Periksa dengan \texttt{aov()}
+dan periksa
 asumsi}{Tugas 3: Periksa dengan aov() dan periksa asumsi}}\label{tugas-3-periksa-dengan-aov-dan-periksa-asumsi}
+
+Verifikasi hasil perhitungan manual di atas menggunakan fungsi
+\texttt{aov()} dan periksa rasio simpangan baku antarkelompok untuk
+mengevaluasi kesamaan varians.
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -14995,8 +15100,11 @@ Signif. codes:  0 '***' 0.001 '**' 0.01 '*' 0.05 '.' 0.1 ' ' 1
 [1] 1.79
 \end{verbatim}
 
-\subsection{Tugas 4: Uji lanjut Tukey
+\subsubsection{Tugas 4: Uji lanjut Tukey
 HSD}\label{tugas-4-uji-lanjut-tukey-hsd}
+
+Lakukan perbandingan berganda antarkelompok dengan \texttt{TukeyHSD()}
+untuk mengetahui pasangan perlakuan mana yang berbeda secara signifikan.
 
 \begin{Shaded}
 \begin{Highlighting}[]
@@ -15017,8 +15125,11 @@ trt2-ctrl  0.494 -0.1972161 1.1852161 0.1979960
 trt2-trt1  0.865  0.1737839 1.5562161 0.0120064
 \end{verbatim}
 
-\subsection{Tugas 5: Tuliskan
+\subsubsection{Tugas 5: Tuliskan
 kesimpulan}\label{tugas-5-tuliskan-kesimpulan}
+
+Susun interpretasi hasil uji ANOVA dan Tukey HSD dalam konteks
+eksperimen pertumbuhan tanaman berikut.
 
 \textbf{Jawaban:} ANOVA menunjukkan perbedaan rata-rata berat
 antarkelompok, \(F(2, 27) = 4{,}85\), \(p = 0{,}0159\),
@@ -15030,8 +15141,8 @@ belum ada bukti bahwa masing-masing perlakuan lebih baik daripada tanpa
 perlakuan --- temuan yang tidak akan terlihat jika kita hanya berhenti
 pada ``ANOVA signifikan''.
 
-\subsection{\texorpdfstring{Tugas 6 (Tantangan): \texttt{InsectSprays}
-dan pelanggaran
+\subsubsection{\texorpdfstring{Tugas 6 (Tantangan):
+\texttt{InsectSprays} dan pelanggaran
 asumsi}{Tugas 6 (Tantangan): InsectSprays dan pelanggaran asumsi}}\label{tugas-6-tantangan-insectsprays-dan-pelanggaran-asumsi}
 
 Dataset \texttt{InsectSprays} berisi jumlah serangga (\texttt{count})
@@ -15110,10 +15221,13 @@ menstabilkan varians (rasio SD turun menjadi \(1{,}54\),
 \(F(5, 66) = 44{,}8\), \(p < 2 \times 10^{-16}\)). Keduanya menunjukkan
 perbedaan yang sangat signifikan antarjenis insektisida.
 
-\section{Latihan Tambahan
+\subsection{Latihan Tambahan
 (Self-Check)}\label{latihan-tambahan-self-check-8}
 
-\subsection{Soal A: Melengkapi Tabel
+Kerjakan empat soal konseptual dan hitungan singkat berikut untuk
+menguji penguasaan materi uji \(F\) dan One-Way ANOVA secara mandiri.
+
+\subsubsection{Soal A: Melengkapi Tabel
 ANOVA}\label{soal-a-melengkapi-tabel-anova}
 
 Lengkapi tabel ANOVA: \(k = 4\) kelompok, \(N = 40\), \(SSB = 360\),
@@ -15152,7 +15266,7 @@ Lengkapi tabel ANOVA: \(k = 4\) kelompok, \(N = 40\), \(SSB = 360\),
 \textbf{tolak \(H_0\)} pada \(\alpha = 0{,}05\), dengan
 \(\eta^2 = \mathbf{0{,}286}\) (efek besar).
 
-\subsection{Soal B: Penulisan Hipotesis Alternatif
+\subsubsection{Soal B: Penulisan Hipotesis Alternatif
 ANOVA}\label{soal-b-penulisan-hipotesis-alternatif-anova}
 
 Mengapa \(H_1\) pada ANOVA tidak boleh ditulis
@@ -15164,7 +15278,7 @@ Mengapa \(H_1\) pada ANOVA tidak boleh ditulis
 sama lain, padahal ANOVA signifikan bisa terjadi walaupun hanya satu
 kelompok yang berbeda dari lainnya.
 
-\subsection{Soal C: Uji Kesamaan Dua
+\subsubsection{Soal C: Uji Kesamaan Dua
 Varians}\label{soal-c-uji-kesamaan-dua-varians}
 
 Dua sampel: \(n_1 = 13\), \(s_1 = 8{,}2\); \(n_2 = 16\),
@@ -15194,7 +15308,7 @@ Dua sampel: \(n_1 = 13\), \(s_1 = 8{,}2\); \(n_2 = 16\),
 \(p = \mathbf{0{,}063} \Rightarrow\) \textbf{gagal menolak \(H_0\)} pada
 taraf \(5\%\).
 
-\subsection{Soal D: Evaluasi Uji Lanjut Tanpa ANOVA
+\subsubsection{Soal D: Evaluasi Uji Lanjut Tanpa ANOVA
 Signifikan}\label{soal-d-evaluasi-uji-lanjut-tanpa-anova-signifikan}
 
 Seorang peneliti membandingkan \(5\) kelompok. ANOVA menghasilkan
@@ -15222,10 +15336,13 @@ pasangan dan melaporkan satu pasangan dengan \(p = 0{,}03\) sebagai
   yang jauh lebih besar).
 \end{enumerate}
 
-\bookmarksetup{startatroot}
-
-\chapter{Kesalahan Umum dalam Uji F dan
+\section{Kesalahan Umum dalam Uji F dan
 ANOVA}\label{kesalahan-umum-dalam-uji-f-dan-anova}
+
+Dalam praktik analisis data, terdapat beberapa kekeliruan metodologis
+maupun interpretasi yang sering terjadi saat menerapkan uji \(F\) dan
+One-Way ANOVA. Perhatikan daftar berikut agar terhindar dari kesalahan
+serupa:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -15264,10 +15381,11 @@ ANOVA}\label{kesalahan-umum-dalam-uji-f-dan-anova}
   dengan dua \(df\): \(F(k - 1,\ N - k)\).
 \end{enumerate}
 
-\bookmarksetup{startatroot}
-
-\chapter{Cheat Sheet: Fungsi R yang
+\section{Cheat Sheet: Fungsi R yang
 Digunakan}\label{cheat-sheet-fungsi-r-yang-digunakan-8}
+
+Tabel ringkas di bawah ini merangkum seluruh fungsi base R yang
+digunakan sepanjang praktikum ini beserta kegunaan utamanya:
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -15309,9 +15427,10 @@ menurut median \\
 \end{longtable}
 }
 
-\bookmarksetup{startatroot}
+\section{Glosarium Istilah}\label{glosarium-istilah-8}
 
-\chapter{Glosarium Istilah}\label{glosarium-istilah-8}
+Daftar istilah berikut memuat definisi singkat dari konsep-konsep kunci
+dalam pengujian kesamaan varians dan analisis varians satu arah:
 
 {\def\LTcaptype{none} % do not increment counter
 \begin{longtable}[]{@{}
@@ -15355,9 +15474,10 @@ I dalam sekumpulan uji \\
 \end{longtable}
 }
 
-\bookmarksetup{startatroot}
+\section{Rangkuman dan Kesimpulan}\label{rangkuman-dan-kesimpulan-8}
 
-\chapter{Rangkuman dan Kesimpulan}\label{rangkuman-dan-kesimpulan-8}
+Sebagai penutup praktikum pertemuan ini, berikut adalah poin-poin utama
+yang perlu diingat mengenai uji \(F\) dan One-Way ANOVA:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -15388,9 +15508,10 @@ termasuk konsep interaksi: efek satu faktor yang bergantung pada taraf
 faktor lainnya.
 \end{quote}
 
-\bookmarksetup{startatroot}
+\section{Referensi Pendukung}\label{referensi-pendukung-8}
 
-\chapter{Referensi Pendukung}\label{referensi-pendukung-8}
+Untuk memperdalam pemahaman teori maupun implementasi komputasi terkait
+materi pertemuan ini, silakan merujuk pada sumber-sumber berikut:
 
 \begin{itemize}
 \tightlist
